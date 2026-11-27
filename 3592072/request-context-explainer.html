@@ -1,0 +1,2845 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Site Selection Explainer</title>
+    <style>
+      :root {
+        --bg: #fbfaf7;
+        --surface: #ffffff;
+        --surface-2: #f2f0ea;
+        --text: #1d1c1a;
+        --muted: #5c5a55;
+        --line: #dedad0;
+        --accent: #2457a6;
+        --accent-soft: #e5edf9;
+        --ok: #1f7a4d;
+        --ok-soft: #e3f3ea;
+        --warn: #9a5b00;
+        --warn-soft: #fbefd9;
+        --bad: #a3322b;
+        --bad-soft: #f8e4e2;
+        --violet: #6941a8;
+        --violet-soft: #efe8f9;
+        --code-bg: #f4f2ec;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          --bg: #151514;
+          --surface: #1d1d1b;
+          --surface-2: #262623;
+          --text: #ecebe6;
+          --muted: #a9a7a0;
+          --line: #3a3934;
+          --accent: #7fa9ec;
+          --accent-soft: #1f2c42;
+          --ok: #6bc79a;
+          --ok-soft: #17301f;
+          --warn: #e7b25c;
+          --warn-soft: #362812;
+          --bad: #ee8c84;
+          --bad-soft: #3b1d1a;
+          --violet: #b69aea;
+          --violet-soft: #2c2340;
+          --code-bg: #232320;
+        }
+      }
+      :root[data-theme='dark'] {
+        --bg: #151514;
+        --surface: #1d1d1b;
+        --surface-2: #262623;
+        --text: #ecebe6;
+        --muted: #a9a7a0;
+        --line: #3a3934;
+        --accent: #7fa9ec;
+        --accent-soft: #1f2c42;
+        --ok: #6bc79a;
+        --ok-soft: #17301f;
+        --warn: #e7b25c;
+        --warn-soft: #362812;
+        --bad: #ee8c84;
+        --bad-soft: #3b1d1a;
+        --violet: #b69aea;
+        --violet-soft: #2c2340;
+        --code-bg: #232320;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.6 var(--sans);
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 32px 16px 80px;
+      }
+      header.hero {
+        padding: 24px 0 12px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 8px;
+      }
+      .eyebrow {
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      h1 {
+        font-size: clamp(28px, 4vw, 40px);
+        line-height: 1.15;
+        margin: 6px 0 12px;
+      }
+      h2 {
+        font-size: 24px;
+        margin: 56px 0 8px;
+        padding-top: 8px;
+      }
+      h2 .step {
+        display: inline-block;
+        min-width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--bg);
+        text-align: center;
+        line-height: 34px;
+        font-size: 16px;
+        margin-right: 10px;
+        vertical-align: 3px;
+      }
+      h3 {
+        font-size: 18px;
+        margin: 28px 0 6px;
+      }
+      p {
+        margin: 10px 0;
+      }
+      a {
+        color: var(--accent);
+      }
+      .lede {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 780px;
+      }
+      code {
+        font-family: var(--mono);
+        font-size: 0.9em;
+        background: var(--code-bg);
+        padding: 1px 5px;
+        border-radius: 4px;
+        overflow-wrap: anywhere;
+      }
+      pre {
+        background: var(--code-bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px 16px;
+        overflow-x: auto;
+        font: 13.5px/1.55 var(--mono);
+        margin: 12px 0;
+      }
+      pre code {
+        background: none;
+        padding: 0;
+        font-size: inherit;
+      }
+      .file {
+        display: block;
+        font: 12px var(--mono);
+        color: var(--muted);
+        margin: 14px 0 -8px;
+      }
+      .c {
+        color: var(--muted);
+      }
+      .k {
+        color: var(--violet);
+      }
+      .s {
+        color: var(--ok);
+      }
+      .hl {
+        background: var(--warn-soft);
+        border-radius: 3px;
+      }
+      nav.toc {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin: 20px 0;
+      }
+      nav.toc ol {
+        margin: 6px 0 0;
+        padding-left: 22px;
+        columns: 2;
+        column-gap: 32px;
+      }
+      nav.toc a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      nav.toc a:hover {
+        text-decoration: underline;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin: 14px 0;
+      }
+      .card h3:first-child {
+        margin-top: 0;
+      }
+      h4 {
+        font-size: 16px;
+        margin: 26px 0 8px;
+      }
+      .card pre {
+        font-size: 12.5px;
+      }
+      .grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+      .callout {
+        border-left: 4px solid var(--accent);
+        background: var(--accent-soft);
+        padding: 12px 16px;
+        border-radius: 0 10px 10px 0;
+        margin: 16px 0;
+      }
+      .callout.warn {
+        border-color: var(--warn);
+        background: var(--warn-soft);
+      }
+      .callout.bad {
+        border-color: var(--bad);
+        background: var(--bad-soft);
+      }
+      .callout.ok {
+        border-color: var(--ok);
+        background: var(--ok-soft);
+      }
+      .callout.v {
+        border-color: var(--violet);
+        background: var(--violet-soft);
+      }
+      .callout strong:first-child {
+        display: block;
+        margin-bottom: 2px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin: 14px 0;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14.5px;
+        min-width: 640px;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: var(--surface-2);
+        font-weight: 600;
+        font-size: 13.5px;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 1px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+        margin: 1px 0;
+      }
+      .t-exist {
+        background: var(--surface-2);
+        color: var(--muted);
+        border: 1px solid var(--line);
+      }
+      .t-mr {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .t-local {
+        background: var(--ok-soft);
+        color: var(--ok);
+      }
+      .t-dir {
+        background: var(--violet-soft);
+        color: var(--violet);
+      }
+      .t-open {
+        background: var(--warn-soft);
+        color: var(--warn);
+      }
+      .t-unv {
+        background: var(--bad-soft);
+        color: var(--bad);
+      }
+      .yes {
+        color: var(--ok);
+        font-weight: 600;
+      }
+      .no {
+        color: var(--bad);
+        font-weight: 600;
+      }
+      .part {
+        color: var(--warn);
+        font-weight: 600;
+      }
+      figure {
+        margin: 18px 0;
+      }
+      figure svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      figcaption {
+        font-size: 13.5px;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      svg text {
+        font-family: var(--sans);
+        fill: var(--text);
+      }
+      svg .muted {
+        fill: var(--muted);
+      }
+      svg text.mono {
+        font-family: var(--mono);
+      }
+      svg .box {
+        fill: var(--surface-2);
+        stroke: var(--line);
+      }
+      svg .box-a {
+        fill: var(--accent-soft);
+        stroke: var(--accent);
+      }
+      svg .box-ok {
+        fill: var(--ok-soft);
+        stroke: var(--ok);
+      }
+      svg .box-warn {
+        fill: var(--warn-soft);
+        stroke: var(--warn);
+      }
+      svg .box-bad {
+        fill: var(--bad-soft);
+        stroke: var(--bad);
+      }
+      svg .box-v {
+        fill: var(--violet-soft);
+        stroke: var(--violet);
+      }
+      svg .lane {
+        stroke: var(--line);
+        stroke-dasharray: 4 4;
+      }
+      svg .arrow {
+        stroke: var(--muted);
+        stroke-width: 1.6;
+        fill: none;
+        marker-end: url(#ah);
+      }
+      svg .arrow-ok {
+        stroke: var(--ok);
+        stroke-width: 1.8;
+        fill: none;
+        marker-end: url(#ah-ok);
+      }
+      svg .arrow-v {
+        stroke: var(--violet);
+        stroke-width: 1.8;
+        fill: none;
+        marker-end: url(#ah-v);
+      }
+      svg .ah {
+        fill: var(--muted);
+      }
+      svg .ah-ok {
+        fill: var(--ok);
+      }
+      svg .ah-v {
+        fill: var(--violet);
+      }
+      dl.gloss {
+        display: grid;
+        grid-template-columns: minmax(150px, 220px) 1fr;
+        gap: 8px 18px;
+        margin: 12px 0;
+      }
+      dl.gloss dt {
+        font-weight: 600;
+      }
+      dl.gloss dd {
+        margin: 0;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        align-items: center;
+        font-size: 14px;
+        margin-top: 10px;
+      }
+      .decision {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--warn);
+        border-radius: 0 12px 12px 0;
+        padding: 14px 18px;
+        margin: 14px 0;
+      }
+      .decision h3 {
+        margin-top: 0;
+      }
+      .decision .rec {
+        font-weight: 600;
+        color: var(--ok);
+      }
+      footer {
+        margin-top: 64px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      footer a,
+      .src a {
+        color: var(--accent);
+      }
+      .src {
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      @media (max-width: 640px) {
+        nav.toc ol {
+          columns: 1;
+        }
+        dl.gloss {
+          grid-template-columns: 1fr;
+        }
+        dl.gloss dd {
+          margin-bottom: 8px;
+        }
+        h2 {
+          font-size: 21px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <div class="eyebrow">
+          Canvas Headless SDK · per-request site selection · design explainer
+        </div>
+        <h1>
+          One frontend, several Drupal sites: how a request finds its backend
+        </h1>
+        <p class="lede">
+          The app lists its Drupal backends once, in a trusted
+          <strong>catalog</strong> keyed by id. For public pages, an app-owned
+          <strong>provider</strong> turns the page <strong>URL</strong> into one
+          of those ids. Editor flows find their backend from the CMS that
+          started them, and previews follow the editor’s draft session. This
+          page shows the agreed design with practical code, marks what is
+          proposed rather than implemented, and ends with what is still to
+          review.
+        </p>
+        <div class="legend" aria-label="Status legend">
+          <span class="tag t-exist">On 1.x</span> released earlier
+          <span class="tag t-mr">In MR !2000</span> published
+          <span class="tag t-local">Approved local fix</span> reviewed,
+          uncommitted <span class="tag t-dir">Approved direction</span> agreed,
+          not implemented <span class="tag t-open">Open</span> needs the user’s
+          choice <span class="tag t-unv">Unverified</span> must be tested
+        </div>
+        <div class="callout warn">
+          <strong>Code on this page is a proposal</strong> Examples marked
+          <em>proposed</em> show the agreed shapes, not a runnable API. The
+          names <code>drupalBackends</code>,
+          <code>DrupalBackendProvider</code> and
+          <code>setDrupalBackendProvider()</code> are approved; option names,
+          import paths and registration syntax are not final, and none of it
+          exists in a package yet. The merge request still ships the earlier
+          <code>SiteConfigProvider</code>.
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="Contents">
+        <strong>Contents</strong>
+        <ol>
+          <li><a href="#goal">The goal</a></li>
+          <li>
+            <a href="#contract">Configuration: one backend, or a catalog</a>
+          </li>
+          <li><a href="#sources">Which backend each request uses</a></li>
+          <li><a href="#flow">Page → tree → browser → proxy</a></li>
+          <li><a href="#cms">Flows started by the CMS</a></li>
+          <li><a href="#preview">Previews follow the draft session</a></li>
+          <li><a href="#next">Next.js and the other adapters</a></li>
+          <li><a href="#origin">Which hostname the server sees</a></li>
+          <li>
+            <a href="#build"
+              >Prerequisite: a dynamic server-rendered frontend</a
+            >
+          </li>
+          <li><a href="#paths">One public URL, one backend</a></li>
+          <li><a href="#settled">What is settled</a></li>
+          <li><a href="#decisions">What remains to decide or review</a></li>
+          <li><a href="#validate">Engineering validation</a></li>
+          <li><a href="#glossary">Glossary and sources</a></li>
+        </ol>
+      </nav>
+
+      <!-- 1 -->
+      <h2 id="goal"><span class="step">1</span>The goal</h2>
+      <p>
+        Normally a Canvas Headless app talks to one Drupal site,
+        <code>CANVAS_SITE_URL</code>. With per-request backend selection, one
+        deployed app serves several Drupal sites. For public pages the app
+        decides which one serves a page: a provider receives the page’s URL and
+        returns the id of one of the backends the app configured — by hostname,
+        by path, or by any other rule over the URL. The SDK does not prescribe
+        the rule.
+      </p>
+
+      <figure>
+        <svg
+          viewBox="0 0 900 230"
+          role="img"
+          aria-label="Pages of one app map to two Drupal backends"
+        >
+          <defs>
+            <marker
+              id="ah"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto"
+            >
+              <path class="ah" d="M0,0 L10,5 L0,10 z" />
+            </marker>
+            <marker
+              id="ah-ok"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto"
+            >
+              <path class="ah-ok" d="M0,0 L10,5 L0,10 z" />
+            </marker>
+            <marker
+              id="ah-v"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto"
+            >
+              <path class="ah-v" d="M0,0 L10,5 L0,10 z" />
+            </marker>
+          </defs>
+          <rect class="box" x="20" y="35" width="240" height="56" rx="10" />
+          <text x="140" y="59" text-anchor="middle" font-weight="600">
+            app.example/news
+          </text>
+          <text
+            x="140"
+            y="79"
+            text-anchor="middle"
+            class="muted"
+            font-size="13"
+          >
+            or brand-a.example/news
+          </text>
+          <rect class="box" x="20" y="140" width="240" height="56" rx="10" />
+          <text x="140" y="164" text-anchor="middle" font-weight="600">
+            app.example/brand-b/news
+          </text>
+          <text
+            x="140"
+            y="184"
+            text-anchor="middle"
+            class="muted"
+            font-size="13"
+          >
+            or brand-b.example/news
+          </text>
+          <rect class="box-a" x="340" y="60" width="230" height="110" rx="12" />
+          <text x="455" y="92" text-anchor="middle" font-weight="600">
+            One app
+          </text>
+          <text x="455" y="116" text-anchor="middle" font-size="13">
+            provider(url) → backend id
+          </text>
+          <text
+            x="455"
+            y="140"
+            text-anchor="middle"
+            class="muted"
+            font-size="12"
+          >
+            your rule, your catalog
+          </text>
+          <rect class="box-v" x="660" y="35" width="220" height="56" rx="10" />
+          <text x="770" y="59" text-anchor="middle" font-weight="600">
+            brand-a
+          </text>
+          <text
+            x="770"
+            y="79"
+            text-anchor="middle"
+            class="muted"
+            font-size="13"
+          >
+            Drupal at cms-a.example
+          </text>
+          <rect class="box-v" x="660" y="140" width="220" height="56" rx="10" />
+          <text x="770" y="164" text-anchor="middle" font-weight="600">
+            brand-b
+          </text>
+          <text
+            x="770"
+            y="184"
+            text-anchor="middle"
+            class="muted"
+            font-size="13"
+          >
+            Drupal at cms-b.example
+          </text>
+          <path class="arrow" d="M260,63 C300,63 305,100 338,104" />
+          <path class="arrow" d="M260,168 C300,168 305,130 338,128" />
+          <path class="arrow-ok" d="M570,100 C610,85 625,65 658,63" />
+          <path class="arrow-ok" d="M570,130 C610,145 625,166 658,168" />
+        </svg>
+        <figcaption>
+          Drupal is unchanged: each backend is its own install (or its own
+          domain of one install). No PHP changes.
+        </figcaption>
+      </figure>
+      <div class="callout ok">
+        <strong>Settled topology: one shared frontend URL</strong> Every Drupal
+        site registers the <em>same</em> frontend URL under Headless frontends —
+        for example <code>https://app.example</code>. There are no per-site
+        registrations such as <code>https://app.example/brand-b</code>. Public
+        pages are selected by the provider; flows the CMS starts are matched to
+        their CMS (<a href="#cms">step 5</a>); previews follow the draft session
+        (<a href="#preview">step 6</a>).
+      </div>
+      <div class="callout">
+        <strong>Not Drupal domain language negotiation</strong> Selecting a
+        backend per request is an SDK feature. Drupal’s own “URL domain”
+        language negotiation stays unsupported for Canvas Headless.
+      </div>
+
+      <!-- 2 -->
+      <h2 id="contract">
+        <span class="step">2</span>Configuration: one backend, or a catalog
+        <span class="tag t-dir">Approved direction</span>
+      </h2>
+
+      <h3>One backend: nothing changes</h3>
+      <p>
+        An app with one Drupal site keeps today’s configuration. No catalog, no
+        provider, no new code. (Whether single-backend previews adopt the
+        session-integrity mechanism too is part of an open choice —
+        <a href="#decisions">step 12</a>.)
+      </p>
+      <span class="file">.env — unchanged, works today</span>
+      <pre><code>CANVAS_SITE_URL=https://cms.example
+<span class="c"># optional, as today:</span>
+<span class="c"># CANVAS_JSONAPI_PREFIX=api</span>
+<span class="c"># CANVAS_EDITOR_ORIGINS=https://cms.example</span></code></pre>
+
+      <h3>Several backends: the catalog</h3>
+      <p>
+        Everything the SDK may contact lives in one trusted list the app owns:
+        <code>drupalBackends</code>, keyed by stable string ids. Each entry
+        holds where the app’s server reaches the backend (<code>baseUrl</code>)
+        and its JSON:API settings. An ordinary entry gives its URL once. Nothing
+        outside the catalog is ever contacted.
+      </p>
+      <span class="file"
+        >src/drupal-backends.ts (app code) — proposed, option names not
+        final</span
+      >
+      <pre><code><span class="k">export const</span> drupalBackends = {
+  <span class="s">'brand-a'</span>: {
+    baseUrl: <span class="s">'https://cms-a.example'</span>,              <span class="c">// where the app’s server reaches Drupal</span>
+  },
+  <span class="s">'brand-b'</span>: {
+    baseUrl: <span class="s">'https://cms-b.example'</span>,
+    apiPrefix: <span class="s">'api'</span>,                              <span class="c">// JSON:API settings belong to the entry</span>
+  },
+};
+
+<span class="k">export const</span> defaultDrupalBackend = <span class="s">'brand-a'</span>;   <span class="c">// optional: used when the provider returns undefined</span></code></pre>
+      <ul>
+        <li>
+          <strong>Ids are the contract.</strong> They are plain strings, so they
+          can be written into the page’s runtime context and into the draft
+          session and looked up again later. Keep them stable across
+          deployments: renaming one breaks open pages and live previews that
+          still carry the old id.
+        </li>
+        <li>
+          <strong>No silent environment merge.</strong> With a catalog,
+          <code>CANVAS_SITE_URL</code> and the
+          <code>CANVAS_JSONAPI_*</code> variables are not merged into entries.
+          An app that wants environment-specific URLs reads its own variables
+          when building the catalog (<code>baseUrl: process.env.CMS_A_URL</code
+          >) — visible in its code, not implied.
+        </li>
+        <li>Base URLs are validated and normalized once, at startup.</li>
+        <li>
+          <strong>Editor URLs are optional.</strong> By default an entry’s
+          <code>baseUrl</code> also identifies flows its CMS starts (<a
+            href="#cms"
+            >step 5</a
+          >). An entry lists <code>editorUrls</code> only when editors’ browsers
+          reach that Drupal at a different address from the app’s server.
+        </li>
+      </ul>
+
+      <h3>The provider: page URL → backend id</h3>
+      <p>
+        The
+        <strong>backend provider</strong> (<code>DrupalBackendProvider</code>)
+        is trusted server code: your function. It receives the page
+        <code>url</code> — nothing else, no header or cookie readers — and
+        returns an id from the catalog, or <code>undefined</code>. The rule is
+        entirely the app’s; this one uses both hostname and path:
+      </p>
+      <span class="file"
+        >src/drupal-backend-provider.ts (app code) — proposed, signature not
+        final</span
+      >
+      <pre><code><span class="k">import type</span> { DrupalBackendProvider } <span class="k">from</span> <span class="s">'@drupal-canvas/headless/server'</span>; <span class="c">// proposed export</span>
+
+<span class="k">export const</span> drupalBackendProvider: DrupalBackendProvider = ({ url }) =&gt; {
+  <span class="k">if</span> (url.hostname === <span class="s">'brand-b.example'</span>) <span class="k">return</span> <span class="s">'brand-b'</span>;
+  <span class="k">if</span> (url.pathname === <span class="s">'/brand-b'</span> || url.pathname.startsWith(<span class="s">'/brand-b/'</span>)) <span class="k">return</span> <span class="s">'brand-b'</span>;
+  <span class="k">return</span> undefined;                                   <span class="c">// → defaultDrupalBackend, if configured</span>
+};</code></pre>
+      <p class="src">
+        A path rule like <code>/brand-b/…</code> works when that backend’s page
+        aliases follow it (for example a Pathauto pattern), because the frontend
+        shows Drupal’s own paths unchanged (<a href="#paths">step 10</a>).
+        Previews do not depend on the rule (<a href="#preview">step 6</a>).
+      </p>
+
+      <h3>Registering both at startup</h3>
+      <p>
+        The catalog and the provider are registered once, in server code that
+        runs at startup. The approved name is
+        <code>setDrupalBackendProvider()</code>; how the catalog and default are
+        passed alongside is <strong>illustrative</strong>:
+      </p>
+      <span class="file"
+        >instrumentation.ts (Next.js) — proposed, registration syntax not final,
+        not implemented</span
+      >
+      <pre><code><span class="k">export async function</span> register() {
+  <span class="k">if</span> (process.env.NEXT_RUNTIME === <span class="s">'nodejs'</span>) {
+    <span class="k">const</span> { setDrupalBackendProvider } = <span class="k">await import</span>(<span class="s">'@drupal-canvas/headless/server'</span>);
+    <span class="k">const</span> { drupalBackends, defaultDrupalBackend } = <span class="k">await import</span>(<span class="s">'./src/drupal-backends'</span>);
+    <span class="k">const</span> { drupalBackendProvider } = <span class="k">await import</span>(<span class="s">'./src/drupal-backend-provider'</span>);
+    setDrupalBackendProvider(drupalBackendProvider, {
+      backends: drupalBackends,
+      defaultBackend: defaultDrupalBackend,
+    });
+  }
+}</code></pre>
+      <p class="src">
+        Provider-only apps (a provider and catalog, no
+        <code>CANVAS_SITE_URL</code>) are supported. Where the call goes in each
+        framework is in <a href="#next">step 7</a>.
+      </p>
+
+      <h3>What a provider answer means</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider returns</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>'brand-b'</code> (in the catalog)</td>
+              <td>That entry serves the request.</td>
+            </tr>
+            <tr>
+              <td><code>undefined</code>, a default is configured</td>
+              <td>
+                The default entry (<code>'brand-a'</code> above) serves the
+                request.
+              </td>
+            </tr>
+            <tr>
+              <td><code>undefined</code>, no default</td>
+              <td>
+                <span class="no">Configuration error.</span> Nothing is
+                contacted.
+              </td>
+            </tr>
+            <tr>
+              <td><code>'brand-c'</code> (not in the catalog)</td>
+              <td>
+                <span class="no">Configuration error</span>, never a fallback to
+                the default. Nothing is contacted.
+              </td>
+            </tr>
+            <tr>
+              <td>The provider throws</td>
+              <td><span class="no">Error</span>; the request fails.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The browser can send ids too (<a href="#flow">step 4</a>). An id the
+        catalog does not have — never existed, or removed by a deployment while
+        a page was open — is <strong>rejected</strong>; the request does not
+        switch to another backend. Reloading the page gets a current id.
+      </p>
+
+      <h3>Who writes what</h3>
+      <div class="grid">
+        <div class="card">
+          <h3>You write</h3>
+          <ul>
+            <li>
+              The catalog: ids, base URLs, JSON:API settings, and editor URLs
+              only where they differ.
+            </li>
+            <li>The provider rule over the page URL.</li>
+            <li>One registration call at startup.</li>
+            <li>
+              Hosting that delivers the right hostname, if the rule uses it (<a
+                href="#origin"
+                >step 8</a
+              >).
+            </li>
+            <li>
+              <code>CANVAS_EDITOR_ORIGINS</code> listing every editor — optional
+              in general, but part of the multi-backend setup guidance (framing
+              policy, as today).
+            </li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>The SDK owns</h3>
+          <ul>
+            <li>
+              Calling the provider for page renders and validating its answer.
+            </li>
+            <li>
+              Carrying the id into the tree’s runtime context and the browser’s
+              proxy requests.
+            </li>
+            <li>
+              Resolving ids in the catalog at the proxy; rejecting unknown ids.
+            </li>
+            <li>
+              Matching CMS-started flows to an entry; binding draft sessions to
+              it.
+            </li>
+            <li>
+              Selecting previews by session; never sending a token to another
+              backend.
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout v">
+        <strong>What changes from the merge request</strong> The MR’s
+        <code>SiteConfigProvider</code> returns arbitrary settings (any base
+        URL) and receives <code>getHeader()</code> and <code>getCookie()</code>.
+        The provider now only picks an id; destinations and JSON:API settings
+        live in the catalog. Cookie- or header-based selection goes away; any
+        rule over the URL remains.
+      </div>
+
+      <!-- 3 -->
+      <h2 id="sources">
+        <span class="step">3</span>Which backend each request uses
+      </h2>
+      <p>
+        An app receives several kinds of requests. Only public page renders run
+        the provider:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Request</th>
+              <th>Sent by</th>
+              <th>Backend comes from</th>
+              <th>See</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Page render</strong>, no draft session</td>
+              <td>Visitor’s browser</td>
+              <td>the provider, given the page URL</td>
+              <td><a href="#contract">step 2</a>, <a href="#next">7</a></td>
+            </tr>
+            <tr>
+              <td><strong>Page render</strong>, draft mode on</td>
+              <td>Editor’s preview</td>
+              <td>
+                the draft session’s backend — the provider is not consulted
+              </td>
+              <td><a href="#preview">step 6</a></td>
+            </tr>
+            <tr>
+              <td><strong>JSON:API proxy</strong></td>
+              <td>Browser code inside a rendered tree</td>
+              <td>
+                the id carried in the tree’s runtime context, looked up in the
+                catalog
+              </td>
+              <td><a href="#flow">step 4</a></td>
+            </tr>
+            <tr>
+              <td><strong>Session renewal</strong></td>
+              <td>The preview page</td>
+              <td>the draft session’s backend; the page’s id must match</td>
+              <td><a href="#preview">step 6</a></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Draft activation</strong>,
+                <strong>component preview</strong>
+              </td>
+              <td>Canvas editor, loading the frontend in its iframe</td>
+              <td>the CMS that signed the assertion, matched in the catalog</td>
+              <td><a href="#cms">step 5</a></td>
+            </tr>
+            <tr>
+              <td><strong>Component sync</strong></td>
+              <td>Canvas editor, fetching the component list (no cookies)</td>
+              <td>the CMS that signed the assertion, matched in the catalog</td>
+              <td><a href="#cms">step 5</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4 -->
+      <h2 id="flow">
+        <span class="step">4</span>Page → tree → browser → proxy
+        <span class="tag t-dir">Approved direction</span>
+      </h2>
+      <p>
+        The server picks the backend once, while rendering the page. Its id
+        becomes part of the component tree’s runtime context, from which the
+        browser’s JSON:API client is built. When that client calls the app’s
+        proxy, it names the backend by id; the proxy resolves the id in the
+        catalog and never re-runs the provider or takes a destination from the
+        browser.
+      </p>
+
+      <h3>The page: what you write</h3>
+      <p>
+        The Next.js template’s catch-all page today calls
+        <code>fetchPage(path)</code> and renders
+        <code>&lt;CanvasComponentTree&gt;</code>. With a catalog the page also
+        hands each tree the runtime context of the backend it rendered from. The
+        lines marked <em>proposed</em> do not exist yet:
+      </p>
+      <span class="file"
+        >app/[[...slug]]/page.tsx (Next.js) — illustrative, proposed parts
+        marked</span
+      >
+      <pre><code><span class="k">import</span> CanvasComponentTree <span class="k">from</span> <span class="s">'@drupal-canvas/headless-next/CanvasComponentTree'</span>;  <span class="c">// exists</span>
+<span class="k">import</span> { fetchPage, getJsonApiRuntimeConfig } <span class="k">from</span> <span class="s">'@drupal-canvas/headless-next'</span>;        <span class="c">// both exist</span>
+<span class="k">import</span> { headers } <span class="k">from</span> <span class="s">'next/headers'</span>;
+
+<span class="k">export const</span> dynamic = <span class="s">'force-dynamic'</span>;                                <span class="c">// required (step 9)</span>
+
+<span class="k">export default async function</span> Page({ params }) {
+  <span class="k">const</span> path = <span class="s">`/${((await params).slug ?? []).map(encodeURIComponent).join('/')}`</span>;
+  <span class="k">const</span> url = <span class="k">new</span> URL(path, <span class="s">`https://${(await headers()).get('host')}`</span>);  <span class="c">// page URL (step 7)</span>
+
+  <span class="k">const</span> page = <span class="k">await</span> fetchPage(path, { url });              <span class="c">// proposed: { url } option</span>
+  <span class="k">const</span> jsonApi = <span class="k">await</span> getJsonApiRuntimeConfig({ url });   <span class="c">// proposed: { url } option</span>
+  <span class="c">// …notFound() / redirects as in the template…</span>
+  <span class="k">return</span> &lt;CanvasComponentTree tree={page.content} context={page.context} jsonApi={jsonApi} /&gt;;
+}</code></pre>
+      <ul>
+        <li>
+          <code>CanvasComponentTree</code> already accepts a per-tree
+          <code>jsonApi</code> configuration
+          <span class="tag t-exist">On 1.x</span>; the proposed change is that
+          it carries the backend id.
+        </li>
+        <li>
+          Both calls resolve the backend from the same <code>url</code> — or
+          from the draft session in a preview (<a href="#preview">step 6</a>) —
+          so the page and its tree always agree.
+        </li>
+        <li>
+          How a Next.js page should obtain a trustworthy <code>url</code> is
+          engineering work, not a product choice (<a href="#next">step 7</a>);
+          the sketch shows the explicit form.
+        </li>
+      </ul>
+
+      <h3>A component that reads data: nothing changes</h3>
+      <p>
+        Code components never see a backend id, a URL or a transport. They take
+        the client from context, as today:
+      </p>
+      <span class="file"
+        >components/latest-articles/index.jsx — works today; unchanged by this
+        design</span
+      >
+      <pre><code><span class="k">import</span> { useJsonApiClient } <span class="k">from</span> <span class="s">'drupal-canvas/react'</span>;
+<span class="k">import</span> useSWR <span class="k">from</span> <span class="s">'swr'</span>;
+
+<span class="k">export default function</span> LatestArticles() {
+  <span class="k">const</span> client = useJsonApiClient();                       <span class="c">// null outside a Canvas tree</span>
+  <span class="k">const</span> { data } = useSWR(client &amp;&amp; <span class="s">'latest-articles'</span>, () =&gt;
+    client.getCollection(<span class="s">'node--article'</span>));
+  <span class="k">return</span> &lt;ul&gt;{data?.map((a) =&gt; &lt;li key={a.id}&gt;{a.title}&lt;/li&gt;)}&lt;/ul&gt;;
+}</code></pre>
+      <p class="src">
+        The client the tree provides sends
+        <code>/api/canvas/jsonapi/node/article</code> to the app; the SDK adds
+        the tree’s backend id to that request and the proxy forwards it to that
+        backend. Fetch keys need no backend id: each tree has its own client.
+      </p>
+
+      <h3>What the SDK does with it</h3>
+      <figure>
+        <svg
+          viewBox="0 0 900 420"
+          role="img"
+          aria-label="Sequence: page render selects site; tree carries it; browser sends url to proxy; proxy re-checks and forwards"
+        >
+          <text x="110" y="28" text-anchor="middle" font-weight="600">
+            Browser
+          </text>
+          <text x="360" y="28" text-anchor="middle" font-weight="600">
+            App server (SDK)
+          </text>
+          <text x="580" y="28" text-anchor="middle" font-weight="600">
+            Provider &amp; catalog
+          </text>
+          <text x="790" y="28" text-anchor="middle" font-weight="600">
+            Drupal B
+          </text>
+          <line class="lane" x1="110" y1="38" x2="110" y2="405" />
+          <line class="lane" x1="360" y1="38" x2="360" y2="405" />
+          <line class="lane" x1="580" y1="38" x2="580" y2="405" />
+          <line class="lane" x1="790" y1="38" x2="790" y2="405" />
+          <path class="arrow" d="M112,64 L356,64" />
+          <text x="234" y="56" text-anchor="middle" font-size="13">
+            GET /brand-b/news
+          </text>
+          <path class="arrow-v" d="M362,96 L576,96" />
+          <text x="469" y="88" text-anchor="middle" font-size="13">
+            url = app.example/brand-b/news
+          </text>
+          <path class="arrow-v" d="M578,124 L364,124" />
+          <text x="469" y="146" text-anchor="middle" font-size="13">
+            entry id: brand-b
+          </text>
+          <path class="arrow" d="M358,180 L114,180" />
+          <text x="236" y="172" text-anchor="middle" font-size="13">
+            HTML + tree context
+          </text>
+          <text
+            x="236"
+            y="198"
+            text-anchor="middle"
+            class="muted"
+            font-size="12"
+          >
+            { backend: 'brand-b', prefix, proxy route }
+          </text>
+          <path class="arrow" d="M112,250 L356,250" />
+          <text x="234" y="232" text-anchor="middle" font-size="13">
+            /api/canvas/jsonapi/…
+          </text>
+          <text
+            x="234"
+            y="270"
+            text-anchor="middle"
+            class="muted"
+            font-size="12"
+          >
+            + backend: brand-b (internal)
+          </text>
+          <path class="arrow-v" d="M362,296 L576,296" />
+          <text x="469" y="288" text-anchor="middle" font-size="13">
+            is brand-b in the catalog?
+          </text>
+          <path class="arrow-v" d="M578,320 L364,320" />
+          <text x="469" y="340" text-anchor="middle" font-size="13">
+            yes → its configured URL
+          </text>
+          <path class="arrow-ok" d="M362,372 L786,372" />
+          <text x="574" y="364" text-anchor="middle" font-size="13">
+            forward · token only if session is from B · no-store
+          </text>
+        </svg>
+        <figcaption>
+          The browser names a catalog entry by id, never a destination. The
+          proxy resolves the id in the catalog.
+        </figcaption>
+      </figure>
+      <div class="callout">
+        <strong>Rejected ids</strong> An id the catalog does not have is
+        rejected before anything is contacted — no fallback to the default, no
+        switch to another backend. A deployment that removes or renames an id
+        therefore breaks the data requests of pages opened before it, until they
+        reload.
+      </div>
+
+      <h3>Why the id is enough — and what it does not prove</h3>
+      <p>
+        The id comes from the browser, so anyone can send any id. That is fine
+        for routing: it can only name an entry the app already trusts, and it
+        carries no credentials. Whether a draft token goes along is decided by
+        the draft session (<a href="#preview">step 6</a>), not by the id. A
+        catalog entry existing is <strong>not</strong> authentication of the
+        browser.
+      </p>
+      <details>
+        <summary>
+          Alternative considered: send the page URL and run the provider again
+        </summary>
+        <p>
+          The browser could send the page URL instead, and the proxy could
+          re-run the provider. That URL comes from the browser too, so a forged
+          one reaches exactly the entries the provider can return for some URL —
+          the same set the id reaches. It would add a provider call per data
+          request and the URL-trust questions of <a href="#next">step 7</a>,
+          without adding proof. Settled: carry the id.
+        </p>
+      </details>
+
+      <h3>Navigation keeps the context fresh</h3>
+      <p>
+        The context must match the page currently shown. In Next.js the SDK’s
+        <code>CanvasRuntime</code> sits in the root layout, and layouts
+        <strong>do not re-render on client-side navigation</strong> — moving
+        from <code>/news</code> to <code>/brand-b/news</code> would keep
+        brand-a’s context. That is why the page above hands its tree its own
+        <code>jsonApi</code>. TanStack Start loaders are per route; Astro
+        renders per request; Nuxt’s session-state route needs the page URL
+        passed in.
+      </p>
+
+      <!-- 5 -->
+      <h2 id="cms">
+        <span class="step">5</span>Flows started by the CMS
+        <span class="tag t-dir">Approved direction</span>
+      </h2>
+      <p>Take two Drupal sites that share one frontend:</p>
+      <div class="grid">
+        <div class="card">
+          <h3>brand-a</h3>
+          <p>
+            Editors work at <code>https://cms-a.example</code><br />Frontend URL
+            registered: <code>https://app.example</code>
+          </p>
+        </div>
+        <div class="card">
+          <h3>brand-b</h3>
+          <p>
+            Editors work at <code>https://cms-b.example</code><br />Frontend URL
+            registered: <code>https://app.example</code>
+          </p>
+        </div>
+      </div>
+      <p>
+        An editor on brand-b opens a preview. Drupal B signs a short-lived
+        <strong>assertion</strong> and loads
+        <code>https://app.example/api/draft?assertion=…</code> in the editor’s
+        iframe. Had brand-a started it, the URL would be identical, so the page
+        provider cannot tell them apart. The app’s server must send the
+        assertion back to the Drupal that signed it — and the address it sends
+        to must come from the app’s own catalog, never from the request.
+      </p>
+      <p>
+        A <strong>single-backend</strong> app has no such step: it always
+        redeems at its one configured backend, which accepts only assertions it
+        signed. Identifying the CMS is the extra step a catalog with several
+        entries adds.
+      </p>
+
+      <h3>The matching rule</h3>
+      <p>
+        Every assertion carries a <strong>renew URL</strong> claim: Drupal’s own
+        address as the editor’s browser reaches it, for example
+        <code>https://cms-b.example/canvas-headless/renew</code>. The SDK
+        matches it against each catalog entry’s <strong>editor URLs</strong>:
+        the <code>editorUrls</code> the entry lists, or — when it lists none —
+        its <code>baseUrl</code>. A listed <code>editorUrls</code> replaces
+        <code>baseUrl</code> for matching; it is not added to it.
+      </p>
+      <ol>
+        <li>
+          Normalize each editor URL: origin plus install path
+          (<code>https://cms.example/b</code>).
+        </li>
+        <li>
+          It matches when it is a prefix of the renew URL
+          <strong>ending at a path-segment boundary</strong>. The rest may
+          include a language prefix, because Drupal builds the renew URL in the
+          current language.
+        </li>
+        <li>
+          <strong>No entry matches → rejected</strong>, before the app’s server
+          contacts anything.
+        </li>
+        <li>
+          On component sync the browser’s <code>Origin</code> header must also
+          equal the matched editor URL’s origin.
+        </li>
+        <li>
+          The assertion is redeemed at that entry’s <code>baseUrl</code>, which
+          checks it. The new draft session records the entry id.
+        </li>
+      </ol>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>
+                Editor URL (<code>editorUrls</code>, else <code>baseUrl</code>)
+              </th>
+              <th>Renew URL in the assertion</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>https://cms-b.example</code></td>
+              <td><code>https://cms-b.example/canvas-headless/renew</code></td>
+              <td><span class="yes">brand-b</span></td>
+            </tr>
+            <tr>
+              <td><code>https://cms-b.example</code></td>
+              <td>
+                <code>https://cms-b.example/de/canvas-headless/renew</code>
+              </td>
+              <td><span class="yes">brand-b</span> (language prefix)</td>
+            </tr>
+            <tr>
+              <td><code>https://cms.example/b</code></td>
+              <td><code>https://cms.example/b/canvas-headless/renew</code></td>
+              <td><span class="yes">matches</span> (install path)</td>
+            </tr>
+            <tr>
+              <td><code>https://cms.example/b</code></td>
+              <td><code>https://cms.example/bb/canvas-headless/renew</code></td>
+              <td><span class="no">no match</span> (not a segment boundary)</td>
+            </tr>
+            <tr>
+              <td>none</td>
+              <td>
+                <code>https://attacker.example/canvas-headless/renew</code>
+              </td>
+              <td><span class="no">rejected</span>, nothing contacted</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warn">
+        <strong>Ambiguous catalogs are rejected at startup</strong> If one
+        entry’s editor URL is a path prefix of another’s on the same origin
+        (<code>https://cms.example</code> and
+        <code>https://cms.example/b</code>), a renew URL could match both. The
+        SDK refuses such a catalog instead of guessing. The check covers the
+        editor URLs as matching uses them, whether listed or taken from
+        <code>baseUrl</code>. One install reachable at several addresses is
+        fine: an entry may list several editor URLs.
+      </div>
+
+      <h3>Browser-facing URL vs backend URL</h3>
+      <p>
+        In most setups editors and the app’s server reach Drupal at the same
+        address, so the entry gives it once:
+      </p>
+      <pre><code><span class="s">'brand-b'</span>: { baseUrl: <span class="s">'https://cms-b.example'</span> }   <span class="c">// sends to it, and recognises its CMS by it</span></code></pre>
+      <p>
+        List <code>editorUrls</code> only when the two differ — typically when
+        the app’s server reaches Drupal on an internal address while editors use
+        a public one:
+      </p>
+      <span class="file"
+        >optional override — proposed, option name not final</span
+      >
+      <pre><code><span class="s">'brand-b'</span>: {
+  baseUrl: <span class="s">'http://drupal-b.internal'</span>,          <span class="c">// server-to-server: the only address the SDK sends to</span>
+  editorUrls: [<span class="s">'https://cms-b.example'</span>],        <span class="c">// what editors’ browsers use: matching only</span>
+}</code></pre>
+      <ul>
+        <li>
+          Without the override, a renew URL on
+          <code>https://cms-b.example</code> would not match
+          <code>http://drupal-b.internal</code>, and brand-b’s previews would be
+          rejected.
+        </li>
+        <li>
+          With it, matching uses only <code>https://cms-b.example</code>;
+          assertions are still redeemed only at the internal
+          <code>baseUrl</code>. Editor URLs never become a destination.
+        </li>
+      </ul>
+      <p class="src">
+        <code>CANVAS_EDITOR_ORIGINS</code> stays the existing, separate framing
+        policy (which editors may embed the app). It is optional in general and
+        is not derived from or merged into the catalog; the multi-backend setup
+        guidance asks apps to list every editor there. No new startup validation
+        ties it to the catalog.
+      </p>
+
+      <!-- 6 -->
+      <h2 id="preview">
+        <span class="step">6</span>Previews follow the draft session
+        <span class="tag t-dir">Approved direction</span>
+      </h2>
+      <p>
+        Why can’t the provider simply pick the backend for a preview page, as it
+        does for a public one? Because of how the preview URL is built. This
+        section follows it from the editor’s click to the page request, using
+        what the Drupal and SDK code does today.
+      </p>
+
+      <h3 id="preview-url">How a preview URL is built</h3>
+      <p>Every preview is two requests on the shared frontend:</p>
+      <div class="grid">
+        <div class="card">
+          <h3>0 · Drupal mints</h3>
+          <p>
+            A signed assertion. The page to show travels <em>inside</em> it, as
+            the <code>path</code> claim.
+          </p>
+        </div>
+        <div class="card">
+          <h3>1 · The iframe loads</h3>
+          <p><code>app.example/api/draft?assertion=…</code></p>
+          <p class="src">
+            The same URL for every preview of every site: the first registered
+            frontend plus the fixed <code>/api/draft</code>. The SDK recognises
+            the CMS that signed it (<a href="#cms">step 5</a>).
+          </p>
+        </div>
+        <div class="card">
+          <h3>2 · The SDK redirects</h3>
+          <p>
+            <code>app.example</code> + the <code>path</code> claim, e.g.
+            <code>app.example/node/1</code>
+          </p>
+          <p class="src">An ordinary page request, like every page after it.</p>
+        </div>
+      </div>
+      <p>
+        The <strong>entry path</strong> in the assertion’s
+        <code>path</code> claim is built by Drupal. When the editor opens a
+        preview, the editor asks Drupal for an assertion for the entity it is
+        editing, and Drupal generates the path from that entity’s canonical
+        route, through Drupal’s normal outbound URL processing:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Editor previews</th>
+              <th style="min-width: 200px">Entry path</th>
+              <th>Why</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Node 1, no alias</td>
+              <td><code>/node/1</code></td>
+              <td>The canonical route, unchanged.</td>
+            </tr>
+            <tr>
+              <td>Node 1 with the alias <code>/about</code></td>
+              <td><code>/about</code></td>
+              <td>The alias replaces the route path.</td>
+            </tr>
+            <tr>
+              <td>
+                A node whose own language uses a path prefix (e.g.
+                <code>/de</code>)
+              </td>
+              <td><code>/de/ueber-uns</code></td>
+              <td>
+                The prefix comes from the node’s language; none for a language
+                without one.
+              </td>
+            </tr>
+            <tr>
+              <td>Node 1 previewed in German, its translation</td>
+              <td>
+                <code>/about</code><br /><code>?_canvas_language=de</code>
+              </td>
+              <td>
+                The path is the node’s own (untranslated) path; the language
+                travels as a marker, and Drupal resolves the translation when
+                the SDK fetches the content.
+              </td>
+            </tr>
+            <tr>
+              <td>Node 1 when it is the site’s front page</td>
+              <td>
+                <code>/node/1</code> (or its alias), <strong>not</strong>
+                <code>/</code>
+              </td>
+              <td>
+                Drupal maps <code>/</code> to the front page on the way in, not
+                on the way out.
+              </td>
+            </tr>
+            <tr>
+              <td>Canvas page 5</td>
+              <td><code>/page/5</code> or its alias</td>
+              <td>
+                The same rule; <code>/page/{id}</code> is its canonical route.
+              </td>
+            </tr>
+            <tr>
+              <td>A page variant</td>
+              <td><code>/</code><br /><code>?_canvas_pageVariant=…</code></td>
+              <td>
+                Variants have no canonical route; Drupal uses <code>/</code>.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">
+        On an install in a subdirectory such as <code>/cms</code>, Drupal strips
+        that prefix from the entry path. After activation, renewal mints for
+        whatever page the editor has navigated to in the preview. Sources:
+        <code>AssertionController::resolvePath()</code>
+        (<code>$entity-&gt;toUrl()</code>, page variant <code>/</code>, base
+        path stripped),
+        <code>PreviewAssertionFactory::withPreviewContext()</code> (<code
+          >_canvas_*</code
+        >
+        markers), <code>PreviewLanguageSubscriber</code> (translation resolved
+        during the content fetch), core <code>PathProcessorFront</code> (inbound
+        only), and the SDK’s activation flow, which redirects to the signed
+        <code>path</code> claim.
+      </p>
+
+      <div class="callout">
+        <strong>Two meanings of “canonical”</strong> Here,
+        <em>canonical</em> means Drupal’s <strong>canonical route</strong> for
+        an entity — the <code>/node/{node}</code> link template that
+        <code>toUrl()</code> starts from before aliases and prefixes are
+        applied. It is unrelated to the
+        <code>&lt;link rel="canonical"&gt;</code> tag in a page’s HTML head,
+        which is SEO metadata and plays no part in preview URLs. Previews are
+        therefore not “always <code>/node/1</code>”: they use the alias whenever
+        one exists.
+      </div>
+
+      <h3 id="collide">When two sites produce the same preview URL</h3>
+      <p>
+        Both sites register the same frontend, so their entry paths land on the
+        same origin. They collide only when the entry paths are equal:
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3><span class="no">Collide</span></h3>
+          <ul>
+            <li>Both have an unaliased node 1: <code>/node/1</code>.</li>
+            <li>Both use the alias <code>/about</code>.</li>
+            <li>
+              Page variants: both enter at <code>/</code>; only the variant
+              marker in the query differs.
+            </li>
+            <li>
+              Both previewing Canvas page 5 without an alias:
+              <code>/page/5</code>.
+            </li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="yes">Don’t collide</span></h3>
+          <ul>
+            <li>
+              Distinct aliases, for example brand-b’s under
+              <code>/brand-b/…</code>.
+            </li>
+            <li>
+              Different entity ids without aliases (<code>/node/1</code> and
+              <code>/node/7</code>).
+            </li>
+          </ul>
+          <p class="src">
+            Even then the provider might still pick the wrong backend for a
+            preview — for example if brand-b’s alias has no
+            <code>/brand-b</code> prefix.
+          </p>
+        </div>
+      </div>
+      <p>
+        <strong>Why the provider cannot tell them apart.</strong> After the
+        redirect, the page request is just
+        <code>GET https://app.example/node/1</code>. The provider receives that
+        URL and nothing else, and it is the same string whichever editor sent
+        it. The CMS identity was in the assertion at request 1; the page request
+        no longer carries it. The only thing that does reach the page request
+        from that editor is the draft session cookie written at activation.
+      </p>
+      <div class="callout v">
+        <strong>Proposed, not existing code</strong> So, in the approved
+        direction, while draft mode is on the page uses the backend
+        <strong>recorded in the draft session</strong>, and the provider is not
+        asked. Today’s code (MR !2000) still selects the backend from the
+        provider or the environment and uses the session only to decide whether
+        its token may go along.
+      </div>
+
+      <h3>Example: a brand-b editor previews <code>/node/1</code></h3>
+      <figure>
+        <svg
+          viewBox="0 0 900 400"
+          role="img"
+          aria-label="Sequence: brand-b editor activates preview; session records brand-b; page render uses the session's backend"
+        >
+          <text x="110" y="28" text-anchor="middle" font-weight="600">
+            Editor’s iframe
+          </text>
+          <text x="400" y="28" text-anchor="middle" font-weight="600">
+            App server (SDK)
+          </text>
+          <text x="760" y="28" text-anchor="middle" font-weight="600">
+            brand-b Drupal
+          </text>
+          <line class="lane" x1="110" y1="38" x2="110" y2="385" />
+          <line class="lane" x1="400" y1="38" x2="400" y2="385" />
+          <line class="lane" x1="760" y1="38" x2="760" y2="385" />
+          <path class="arrow" d="M112,66 L396,66" />
+          <text x="254" y="58" text-anchor="middle" font-size="13">
+            GET /api/draft?assertion=…
+          </text>
+          <text x="580" y="70" text-anchor="middle" font-size="13">
+            renew URL cms-b.example → brand-b
+          </text>
+          <path class="arrow-ok" d="M402,108 L756,108" />
+          <text x="580" y="100" text-anchor="middle" font-size="13">
+            redeem at brand-b’s baseUrl
+          </text>
+          <path class="arrow-ok" d="M758,138 L404,138" />
+          <text x="580" y="158" text-anchor="middle" font-size="13">
+            draft token
+          </text>
+          <path class="arrow" d="M398,196 L114,196" />
+          <text x="254" y="188" text-anchor="middle" font-size="13">
+            session { backend: brand-b }
+          </text>
+          <text
+            x="254"
+            y="214"
+            text-anchor="middle"
+            class="muted"
+            font-size="12"
+          >
+            redirect to /node/1
+          </text>
+          <path class="arrow" d="M112,256 L396,256" />
+          <text x="254" y="248" text-anchor="middle" font-size="13">
+            GET /node/1 (draft mode)
+          </text>
+          <text
+            x="580"
+            y="250"
+            text-anchor="middle"
+            class="muted"
+            font-size="12"
+          >
+            provider would say brand-a — not asked
+          </text>
+          <path class="arrow-ok" d="M402,296 L756,296" />
+          <text x="580" y="288" text-anchor="middle" font-size="13">
+            fetch /node/1 with the token
+          </text>
+          <path class="arrow" d="M398,346 L114,346" />
+          <text x="254" y="338" text-anchor="middle" font-size="13">
+            brand-b’s draft of /node/1
+          </text>
+          <text
+            x="254"
+            y="364"
+            text-anchor="middle"
+            class="muted"
+            font-size="12"
+          >
+            tree context: brand-b
+          </text>
+        </svg>
+        <figcaption>
+          The same <code>/node/1</code> shows brand-a’s published page to
+          visitors and brand-b’s draft to brand-b’s editor.
+        </figcaption>
+      </figure>
+      <ul>
+        <li>
+          Activation and component previews find their backend from the CMS (<a
+            href="#cms"
+            >step 5</a
+          >), so component previews at the shared URL work for every backend
+          too.
+        </li>
+        <li>
+          The page’s tree context carries the session’s backend id, so the
+          preview’s data requests stay on brand-b.
+        </li>
+        <li>
+          Renewal is sent by the preview page with its id; it must match the
+          session.
+        </li>
+        <li>
+          A token is only ever sent to the backend the session was issued by —
+          once the session is authenticated (<a href="#integrity"
+            >why this is needed now</a
+          >) — and draft responses are <code>no-store</code>.
+        </li>
+      </ul>
+
+      <h3 id="integrity">Why the session must be authenticated now</h3>
+      <p>
+        The requirement is to
+        <strong>authenticate the draft session before routing by it</strong>. It
+        follows from the approved behaviour above. <em>How</em> to authenticate
+        it is still open; this section explains why the requirement appears now
+        and what the options are.
+      </p>
+
+      <h4>What changes: who picks the server a preview talks to</h4>
+      <div class="grid">
+        <div class="card">
+          <h3>Single backend (today)</h3>
+          <pre><code>on(preview render)
+  <span class="c"># trusted config decides</span>
+  backend = CANVAS_SITE_URL
+  session = read cookie
+  if session.site ≠ backend
+    no session
+  fetch(backend, session.token)</code></pre>
+          <p>
+            The cookie supplies a credential. It cannot choose where that
+            credential goes: there is only one destination, fixed by
+            configuration.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Several backends (proposed)</h3>
+          <pre><code>on(preview render)
+  session = read cookie
+  <span class="c"># the cookie decides</span>
+  backend = catalog[session.backend]
+  fetch(backend, session.token)</code></pre>
+          <p>
+            Previews override the public URL’s choice, so the cookie’s backend
+            field becomes the routing authority: it now chooses the server its
+            own token is sent to.
+          </p>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Not a claim that today’s cookie is authenticated</strong> It is
+        not, and it was never ideal. The difference is that the single-backend
+        cookie had no say over the destination before. In the multi-backend
+        design it does, and that is what makes integrity a requirement now.
+      </div>
+
+      <h4>A concrete case: legitimate override or edited field?</h4>
+      <p>
+        The provider maps the public page <code>/node/1</code> to brand-a. A
+        brand-b editor previews brand-b’s <code>/node/1</code>. Both cookies
+        below are plain JSON (illustrative values, no real credentials):
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3><span class="yes">Legitimate</span></h3>
+          <pre><code>{
+  "backend": "brand-b",
+  "token":   "&lt;issued by brand-b&gt;",
+  "expires": "…"
+}</code></pre>
+          <p>
+            Written by the app right after brand-b accepted the assertion.
+            Overriding the provider’s brand-a is exactly what should happen.
+          </p>
+        </div>
+        <div class="card">
+          <h3><span class="no">Edited</span></h3>
+          <pre><code>{
+  "backend": "brand-a",
+  "token":   "&lt;issued by brand-b&gt;",
+  "expires": "…"
+}</code></pre>
+          <p>
+            The same cookie with one field changed by the browser’s owner.
+            Routed as-is, brand-b’s token would be presented to brand-a.
+          </p>
+        </div>
+      </div>
+      <p>
+        The server sees two well-formed JSON values and cannot tell which one it
+        wrote. Nothing in an unsigned payload proves that this token and this
+        backend were issued together.
+      </p>
+      <ul>
+        <li>
+          <strong>The catalog limits the damage, not the doubt.</strong> An
+          edited id can only name a configured backend, never an arbitrary host
+          — but the catalog cannot say whether the pair is genuine.
+        </li>
+        <li>
+          <strong>Ids can be repointed.</strong> If a deployment changes the URL
+          behind <code>brand-b</code>, an old session saying
+          <code>brand-b</code> would follow the id to the new server. Whatever
+          authenticates the session must also carry the issuing backend’s URL,
+          and that URL must still match the catalog entry.
+        </li>
+      </ul>
+
+      <h4>Where provenance is known, and where it is lost</h4>
+      <figure>
+        <svg
+          viewBox="0 0 900 250"
+          role="img"
+          aria-label="Activation authenticates the assertion at the configured Drupal; writing the session as plain data loses that provenance"
+        >
+          <rect class="box" x="10" y="40" width="160" height="70" rx="10" />
+          <text x="90" y="68" text-anchor="middle" font-weight="600">
+            1 Assertion
+          </text>
+          <text x="90" y="90" text-anchor="middle" class="muted" font-size="12">
+            signed by brand-b
+          </text>
+          <rect class="box-ok" x="190" y="40" width="160" height="70" rx="10" />
+          <text x="270" y="68" text-anchor="middle" font-weight="600">
+            2 Redeemed
+          </text>
+          <text
+            x="270"
+            y="90"
+            text-anchor="middle"
+            class="muted"
+            font-size="12"
+          >
+            at brand-b’s baseUrl ✓
+          </text>
+          <rect class="box-a" x="370" y="40" width="160" height="70" rx="10" />
+          <text x="450" y="68" text-anchor="middle" font-weight="600">
+            3 App stores
+          </text>
+          <text
+            x="450"
+            y="90"
+            text-anchor="middle"
+            class="muted"
+            font-size="12"
+          >
+            the session
+          </text>
+          <rect class="box" x="550" y="40" width="160" height="70" rx="10" />
+          <text x="630" y="68" text-anchor="middle" font-weight="600">
+            4 Browser
+          </text>
+          <text
+            x="630"
+            y="90"
+            text-anchor="middle"
+            class="muted"
+            font-size="12"
+          >
+            holds the cookie
+          </text>
+          <rect
+            class="box-warn"
+            x="730"
+            y="40"
+            width="160"
+            height="70"
+            rx="10"
+          />
+          <text x="810" y="68" text-anchor="middle" font-weight="600">
+            5 Next request
+          </text>
+          <text
+            x="810"
+            y="90"
+            text-anchor="middle"
+            class="muted"
+            font-size="12"
+          >
+            “did I write this?”
+          </text>
+          <path class="arrow" d="M172,75 L188,75" />
+          <path class="arrow" d="M352,75 L368,75" />
+          <path class="arrow" d="M532,75 L548,75" />
+          <path class="arrow" d="M712,75 L728,75" />
+          <text x="270" y="140" text-anchor="middle" font-size="13">
+            Provenance proven here:
+          </text>
+          <text x="270" y="160" text-anchor="middle" font-size="13">
+            brand-b checked its own assertion
+          </text>
+          <text x="630" y="140" text-anchor="middle" font-size="13">
+            Plain JSON leaves the server here,
+          </text>
+          <text x="630" y="160" text-anchor="middle" font-size="13">
+            and the proof does not travel with it
+          </text>
+          <line class="lane" x1="450" y1="118" x2="450" y2="235" />
+          <text
+            x="225"
+            y="210"
+            text-anchor="middle"
+            class="muted"
+            font-size="12"
+          >
+            server knows the token came from brand-b
+          </text>
+          <text
+            x="675"
+            y="210"
+            text-anchor="middle"
+            class="muted"
+            font-size="12"
+          >
+            server only knows what the cookie says
+          </text>
+        </svg>
+        <figcaption>
+          Activation itself is sound: brand-b verifies the assertion. What is
+          lost is the server’s memory of that result once it is handed to the
+          browser as editable data.
+        </figcaption>
+      </figure>
+
+      <h4>Why the browser cannot be the record</h4>
+      <ul>
+        <li>
+          <code>HttpOnly</code> keeps page scripts from reading or writing the
+          cookie. <code>Secure</code> keeps it off plain HTTP.
+          <code>Partitioned</code> scopes it to the embedding site. None of them
+          stops the person who owns the browser from changing their own cookie —
+          it is still client storage.
+        </li>
+        <li>
+          <strong>Established:</strong> the owner can relabel their own token to
+          another configured backend. That gives them nothing they did not
+          already hold, but it breaks the binding the design promises, and the
+          app’s server makes a request on their behalf that they may not be able
+          to make directly.
+        </li>
+        <li>
+          <strong>Not established:</strong> any way for an unrelated attacker to
+          steal a victim’s token through this. Replacing a victim’s whole cookie
+          plants the attacker’s own session instead. This is analysis, not a
+          tested result.
+        </li>
+      </ul>
+
+      <h4>Ways to keep provenance</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mechanism</th>
+              <th>How step 5 answers “did I write this?”</th>
+              <th>What the app must provide</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Signed cookie</strong> (stateless)</td>
+              <td>
+                The whole session travels with the app’s signature; any edit
+                breaks it.
+              </td>
+              <td>
+                A persistent secret, the same on every replica and across
+                restarts; rotating the only key ends live previews. Not
+                approved.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Server-side store</strong></td>
+              <td>
+                The cookie holds only a random session id; the session itself
+                never leaves the server.
+              </td>
+              <td>
+                No signing secret, but a store shared by every replica, with
+                expiry and clean-up.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>An existing app facility</strong></td>
+              <td>
+                Reuse a suitable secret or session service the app already has.
+              </td>
+              <td>
+                Explicit integration per app; there is no universal protected
+                session facility across the five adapters.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        All three must cover the whole session (token, its type, expiry, PKCE
+        state, editor, backend id) and the issuing backend’s URL, verify before
+        trusting any field, reject — never upgrade — unauthenticated or
+        pre-existing sessions, and fail previews closed without affecting public
+        rendering.
+      </p>
+      <details>
+        <summary>Facts behind the options</summary>
+        <ul>
+          <li>
+            Next.js draft mode has its own bypass cookie, but it only switches
+            draft mode on; it is separate from Canvas’s JSON session and does
+            not protect it. The other adapters have no shared equivalent.
+          </li>
+          <li>
+            Drupal’s access tokens (Simple OAuth 6.1.1) are RSA-signed JWTs. An
+            app that validates them against keys and issuers it already trusts
+            could tie a token to its issuer, but that covers neither the rest of
+            the session (expiry, PKCE, editor, backend id) nor deployments where
+            the keys endpoint is unavailable (<code>/oauth/jwks</code> returns
+            404 with OpenID Connect off). It is not a drop-in replacement.
+          </li>
+          <li>
+            The earlier recommendation named HMAC signing as the mechanism. That
+            was broader than the finding supports: the finding is the integrity
+            requirement; signing is one way to meet it.
+          </li>
+        </ul>
+      </details>
+
+      <div class="callout">
+        <strong>What none of these solve</strong> Authenticating the session
+        does not stop a stolen valid cookie from being replayed, and it does not
+        let two sessions coexist in one cookie partition (<a href="#tabs"
+          >several tabs and editors</a
+        >). <code>SameSite</code> does not change either.
+      </div>
+
+      <div class="callout">
+        <strong>Existing limitation, reported openly</strong> MR !2000’s session
+        binding (<code>draftData.site === site.baseUrl</code>) compares an
+        unsigned field. The equality shows only that the cookie <em>says</em> it
+        came from that site, not that it did; it is not provenance. In a
+        single-backend app that field still cannot choose the destination.
+        <span class="tag t-mr">In MR !2000</span>
+      </div>
+
+      <h3 id="tabs">Several tabs and editors</h3>
+      <p>
+        Draft cookies are <strong>partitioned</strong> (CHIPS): a browser keeps
+        a separate cookie jar for the app under each top-level site that embeds
+        it.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Situation</th>
+              <th>What happens</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                Editors on <code>cms-a.example</code> and
+                <code>cms-b.example</code> in one browser
+              </td>
+              <td>
+                Different top-level sites, so separate sessions. Both previews
+                work side by side.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                Editors on <code>a.agency-cms.example</code> and
+                <code>b.agency-cms.example</code> in one browser
+              </td>
+              <td>
+                Same registrable domain, so one shared partition and one
+                session. Opening a preview in one replaces the other’s session;
+                the other preview stops showing drafts until it activates again
+                (expected: the editor reloads the preview).
+                <span class="tag t-unv">Unverified</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                A preview opened as a top-level tab of <code>app.example</code>
+              </td>
+              <td>
+                Its own partition. While draft mode is on there, every page that
+                browser opens on the app — including <code>/about</code> —
+                renders from the session’s backend until the editor exits draft
+                mode.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 7 -->
+      <h2 id="next">
+        <span class="step">7</span>Next.js and the other adapters
+      </h2>
+
+      <h3>
+        Next.js: getting a trustworthy page URL
+        <span class="tag t-unv">Engineering</span>
+      </h3>
+      <p>
+        Next.js server components (pages, layouts,
+        <code>generateMetadata</code>) have no supported API for the request URL
+        — only <code>headers()</code>, <code>cookies()</code>,
+        <code>draftMode()</code>. Since 1.x the SDK’s Next.js proxy (formerly
+        middleware) copies the URL into an internal header for
+        <em>preview context</em>.
+      </p>
+      <p>
+        Verified in a reproduction (Next.js 16.2.12, self-hosted
+        <code>next dev</code> and <code>next start</code>):
+      </p>
+      <ul>
+        <li>
+          A route handler’s <code>request.url</code> carries the server’s own
+          bind address (<code>http://localhost:3011/…</code>),
+          <strong>not</strong> the public host. The real host arrives only in
+          <code>Host</code>.
+        </li>
+        <li>The path is the client’s original path, before rewrites.</li>
+        <li>
+          A client-sent <code>X-Forwarded-Host</code> passes straight through.
+        </li>
+        <li>
+          Where the SDK’s proxy does not run (outside its matcher), a
+          client-chosen value of the SDK’s internal header passes through too.
+        </li>
+      </ul>
+      <div class="callout bad">
+        <strong
+          >Why the internal header is not good enough for selection</strong
+        >
+        On a route the proxy does not cover, a client can choose the URL the
+        server selects from. Rendering page A from backend B could then be
+        cached under page A’s URL. The SDK cannot tell an overwritten header
+        from a forged one.
+      </div>
+      <div class="callout ok">
+        <strong>Not a product decision</strong> Selection must use a page URL
+        the SDK can stand behind; how the Next.js adapter obtains it is
+        engineering work. The current approach is the explicit form in
+        <a href="#flow">step 4</a> — the page passes <code>url</code> built from
+        its own <code>params</code> and <code>Host</code> — and, when a provider
+        is registered, a render without <code>url</code> fails instead of using
+        the default. The internal header stays what it was on 1.x: preview
+        context only.
+      </div>
+
+      <h3>Where the registration goes, per framework</h3>
+      <p>
+        Each adapter registers the provider in server code that runs once at
+        startup. These places are from the pending adapter READMEs for today’s
+        <code>setSiteConfigProvider()</code>; the catalog registration would go
+        in the same place.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Framework</th>
+              <th>Startup file</th>
+              <th>Page URL for the provider</th>
+              <th>Checked</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Next.js</td>
+              <td>
+                <code>instrumentation.ts</code> <code>register()</code>, Node.js
+                runtime only
+              </td>
+              <td>passed by the page (above)</td>
+              <td>
+                run in a two-site manual test; <code>register()</code> is not
+                called during <code>next build</code>
+              </td>
+            </tr>
+            <tr>
+              <td>Astro</td>
+              <td>module scope of <code>src/middleware.ts</code></td>
+              <td>the request URL</td>
+              <td>documented in the README; not run end-to-end</td>
+            </tr>
+            <tr>
+              <td>Nuxt</td>
+              <td>a Nitro plugin, <code>server/plugins/*.ts</code></td>
+              <td>the request URL</td>
+              <td>documented in the README; not run end-to-end</td>
+            </tr>
+            <tr>
+              <td>TanStack Start</td>
+              <td><code>src/server.ts</code></td>
+              <td>the request URL</td>
+              <td>documented in the README; not run end-to-end</td>
+            </tr>
+            <tr>
+              <td>Angular template</td>
+              <td>
+                <code>src/server.ts</code>, before creating the Canvas handler
+              </td>
+              <td>the request URL</td>
+              <td>documented in the README; not run end-to-end</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">
+        Which hostname those request URLs contain differs per framework and per
+        deployment — see <a href="#origin">step 8</a>.
+      </p>
+      <!-- 8 -->
+      <h2 id="origin">
+        <span class="step">8</span>Which hostname the server sees
+      </h2>
+      <p>
+        The provider chooses a backend from the page <code>url</code>. If its
+        rule looks at the hostname, that hostname must be the one the visitor
+        actually typed. This chapter explains why the server does not
+        automatically know it, and what has to be true for it to know.
+      </p>
+
+      <h3>The URL in the browser vs the request the server receives</h3>
+      <p>
+        A visitor opens <code>https://brand-b.example/news</code>. In production
+        that request rarely goes straight to the app. It usually passes a
+        <strong>reverse proxy</strong> first — a load balancer, CDN or web
+        server in front of the app — which handles HTTPS and forwards the
+        request to the app over an internal address:
+      </p>
+      <figure>
+        <svg
+          viewBox="0 0 900 260"
+          role="img"
+          aria-label="Browser to reverse proxy to app server, with what each hop knows"
+        >
+          <rect class="box" x="20" y="40" width="240" height="70" rx="10" />
+          <text x="140" y="68" text-anchor="middle" font-weight="600">
+            Visitor’s browser
+          </text>
+          <text x="140" y="90" text-anchor="middle" font-size="13">
+            https://brand-b.example/news
+          </text>
+          <rect
+            class="box-warn"
+            x="330"
+            y="40"
+            width="240"
+            height="70"
+            rx="10"
+          />
+          <text x="450" y="68" text-anchor="middle" font-weight="600">
+            Reverse proxy / CDN
+          </text>
+          <text x="450" y="90" text-anchor="middle" font-size="13">
+            ends HTTPS, forwards
+          </text>
+          <rect class="box-a" x="640" y="40" width="240" height="70" rx="10" />
+          <text x="760" y="68" text-anchor="middle" font-weight="600">
+            App server
+          </text>
+          <text x="760" y="90" text-anchor="middle" font-size="13">
+            listens on 10.0.0.5:3000
+          </text>
+          <path class="arrow" d="M262,75 L328,75" />
+          <path class="arrow" d="M572,75 L638,75" />
+          <text
+            x="450"
+            y="150"
+            text-anchor="middle"
+            class="muted"
+            font-size="13"
+          >
+            What reaches the app server:
+          </text>
+          <rect class="box" x="230" y="162" width="440" height="80" rx="8" />
+          <text x="250" y="186" class="mono" font-size="13">GET /news</text>
+          <text x="250" y="206" class="mono" font-size="13">
+            Host: brand-b.example (if the proxy keeps it)
+          </text>
+          <text x="250" y="226" class="mono" font-size="13">
+            X-Forwarded-Host: … (if the proxy adds it)
+          </text>
+        </svg>
+        <figcaption>
+          The app server gets the path and some headers. The full public URL is
+          reconstructed from them.
+        </figcaption>
+      </figure>
+      <p>
+        The browser’s address bar shows the <strong>public URL</strong>. The app
+        server only receives a path and headers, and it is itself listening on
+        some internal address. Frameworks rebuild “the request URL” from those
+        pieces — and they do not all rebuild it the same way.
+      </p>
+
+      <h3>Where the hostname can come from</h3>
+      <div class="grid">
+        <div class="card">
+          <h3><code>Host</code> header</h3>
+          <p>
+            Sent by the browser, and kept by most proxies. Its value is chosen
+            by the client, so it is only as trustworthy as your hosting: if DNS,
+            TLS and the proxy only deliver your own domains to the app, it names
+            one of them.
+          </p>
+        </div>
+        <div class="card">
+          <h3><code>X-Forwarded-Host</code> (and <code>-Proto</code>)</h3>
+          <p>
+            Added by a proxy that changes <code>Host</code>. Anyone can send
+            these headers too. They mean something only when <em>your</em> proxy
+            sets them and removes copies sent by clients — so frameworks ignore
+            them unless told to trust them.
+          </p>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>What the SDK can and cannot do</strong> The SDK reads the
+        hostname the framework provides; it cannot tell which proxy in front of
+        your app is yours. Making the right hostname arrive — a proxy that keeps
+        <code>Host</code>, or a framework configured to trust your proxy’s
+        forwarded headers — is <strong>deployment configuration</strong> owned
+        by the app.
+      </div>
+
+      <h3>Where this matters, and where it does not</h3>
+      <ul>
+        <li>
+          Providers that select by <strong>hostname</strong> depend on it.
+        </li>
+        <li>
+          Providers that select by <strong>path</strong> do not: the path
+          arrives unchanged (verified on Next.js below).
+        </li>
+        <li>
+          Behind a proxy that ends HTTPS, the app cannot reliably tell
+          <code>http</code> from <code>https</code>, so provider rules should
+          not depend on the scheme.
+        </li>
+      </ul>
+
+      <h3>What has been checked</h3>
+      <p>
+        Verified by reproduction on self-hosted Next.js 16.2.12 (<code
+          >next dev</code
+        >
+        and <code>next start</code>): <code>Host</code> carries the public
+        hostname; a route handler’s <code>request.url</code> carries the
+        server’s own bind address instead
+        (<code>http://localhost:3011/…</code>); and a client-sent
+        <code>X-Forwarded-Host</code> passes straight through. So on Next.js the
+        SDK takes the hostname from <code>Host</code>, never from forwarded
+        headers. The other frameworks were read from their installed source, not
+        run:
+      </p>
+      <details>
+        <summary>Per-framework details</summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Framework</th>
+                <th>Hostname in its request URL</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Next.js (self-hosted)</td>
+                <td>
+                  Bind address in <code>request.url</code>; public hostname only
+                  in <code>Host</code>
+                </td>
+                <td>verified by reproduction</td>
+              </tr>
+              <tr>
+                <td>Nuxt (h3)</td>
+                <td>
+                  <code>Host</code>; <code>X-Forwarded-Host</code> only when
+                  explicitly enabled
+                </td>
+                <td>from source</td>
+              </tr>
+              <tr>
+                <td>TanStack Start (srvx)</td>
+                <td>
+                  <code>Host</code>; <code>X-Forwarded-Host</code> only with
+                  trusted proxy hops configured
+                </td>
+                <td>from source</td>
+              </tr>
+              <tr>
+                <td>Astro (Node)</td>
+                <td>
+                  <code>Host</code> only if it matches
+                  <code>security.allowedDomains</code>, otherwise
+                  <code>localhost</code>; the SDK sets that option only in
+                  development
+                </td>
+                <td>from source</td>
+              </tr>
+              <tr>
+                <td>Angular template</td>
+                <td>Rebuilt from the template’s host allowlist</td>
+                <td>from source</td>
+              </tr>
+              <tr>
+                <td>Hosted platforms (Vercel, Netlify, …)</td>
+                <td>Not known</td>
+                <td><span class="tag t-unv">Unverified</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <div class="callout ok">
+        <strong>Not a product decision</strong> Nothing here changes the
+        contract: the provider still receives one page <code>url</code>. What
+        remains is engineering work — testing hosted platforms and common
+        proxies, and documenting the deployment settings each framework needs —
+        listed under <a href="#validate">engineering validation</a>.
+      </div>
+
+      <!-- 9 -->
+      <h2 id="build">
+        <span class="step">9</span>Prerequisite: a dynamic server-rendered
+        frontend
+      </h2>
+      <p>
+        Previews need server code that answers each request: draft activation
+        and renewal, the JSON:API proxy, and page renders that read the editor’s
+        draft session. Backend selection therefore only happens in live server
+        requests, where a page URL exists.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Supported</h3>
+          <p>
+            Pages rendered on the server per request — for example the Next.js
+            template’s catch-all page, which sets
+            <code>dynamic = 'force-dynamic'</code>. Building, compiling and
+            deploying the app works as usual.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Not supported</h3>
+          <p>
+            Static page generation (pages produced ahead of time, without a
+            visitor’s request). Building the app is not the same thing: only
+            pages generated without a request are out of scope.
+          </p>
+        </div>
+      </div>
+      <p>
+        <strong>Provider-only apps</strong> stay supported at server runtime:
+        when the provider selects the backend for every request,
+        <code>CANVAS_SITE_URL</code> is not needed, development servers start
+        without it, and a request for which nothing selects a backend fails with
+        a clear configuration error
+        <span class="tag t-local">Approved local fix</span>.
+      </p>
+
+      <!-- 10 -->
+      <h2 id="paths">
+        <span class="step">10</span>One public URL, one backend
+      </h2>
+      <p>
+        With one shared frontend URL, the paths Drupal produces are its own: the
+        preview entry path (<a href="#preview-url">how it is built</a>),
+        redirects, menu links and links inside formatted text all use
+        Drupal-relative paths, with the alias and language prefix where those
+        apply. The SDK passes them through unchanged, so a page’s URL is the
+        frontend URL plus a Drupal path.
+      </p>
+      <div class="callout ok">
+        <strong>Settled</strong> For public visitors, one public URL maps to one
+        backend — whatever the provider returns for it. Serving pages of two
+        backends at an identical public URL is out of scope. Previews are
+        unaffected: they follow the draft session (<a href="#preview">step 6</a
+        >), so a brand-b editor sees brand-b’s <code>/node/1</code> even though
+        visitors get brand-a’s.
+      </div>
+      <p>
+        In practice this means each backend’s public pages should live at URLs
+        the provider can tell apart — a different hostname, or aliases under a
+        distinct path. Unaliased paths such as <code>/node/1</code> and the
+        front page <code>/</code> resolve to whichever backend the provider
+        returns for them. Apps whose page paths differ from Drupal’s would have
+        to translate paths in both directions themselves; the SDK does not.
+      </p>
+
+      <!-- 11 -->
+      <h2 id="settled"><span class="step">11</span>What is settled</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Piece</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                All Drupal sites register the same frontend URL; no per-site
+                frontend URLs or path registrations; no PHP changes
+              </td>
+              <td>Settled</td>
+            </tr>
+            <tr>
+              <td>
+                <code>drupalBackends</code> catalog keyed by stable string ids;
+                each entry holds the backend URL and JSON:API settings;
+                <code>editorUrls</code> optional
+              </td>
+              <td><span class="tag t-dir">Approved direction</span></td>
+            </tr>
+            <tr>
+              <td>
+                <code>DrupalBackendProvider</code> /
+                <code>setDrupalBackendProvider()</code>; the provider receives
+                only the page <code>url</code> and returns an id
+              </td>
+              <td><span class="tag t-dir">Approved direction</span></td>
+            </tr>
+            <tr>
+              <td>
+                Unknown id → configuration error, never a fallback;
+                <code>undefined</code> → the explicit default entry, else an
+                error
+              </td>
+              <td><span class="tag t-dir">Approved direction</span></td>
+            </tr>
+            <tr>
+              <td>
+                Single-backend environment configuration works without a catalog
+                or provider; the environment is never merged into catalog
+                entries
+              </td>
+              <td><span class="tag t-dir">Approved direction</span></td>
+            </tr>
+            <tr>
+              <td>
+                The id travels in the tree’s runtime context to the proxy; the
+                proxy looks it up and never re-runs the provider; browser-sent
+                unknown or removed ids are rejected
+              </td>
+              <td><span class="tag t-dir">Approved direction</span></td>
+            </tr>
+            <tr>
+              <td>
+                Multi-backend CMS flows match the entry’s
+                <code>editorUrls</code> if listed (an override), else its
+                <code>baseUrl</code> (origin plus install path, segment
+                boundary); ambiguity and unknown CMSs rejected before any
+                outbound request; <code>Origin</code> checked on sync.
+                Single-backend apps redeem at their one backend
+              </td>
+              <td><span class="tag t-dir">Approved direction</span></td>
+            </tr>
+            <tr>
+              <td>
+                Previews select the backend from the draft session,
+                independently of the provider
+              </td>
+              <td>
+                <span class="tag t-dir">Approved direction</span>; the session
+                must be authenticated before routing by it (<a href="#integrity"
+                  >requirement</a
+                >); the mechanism is <span class="tag t-open">Open</span> (<a
+                  href="#decisions"
+                  >below</a
+                >)
+              </td>
+            </tr>
+            <tr>
+              <td>
+                One public URL maps to one backend; identical public URLs across
+                backends are out of scope
+              </td>
+              <td>Settled</td>
+            </tr>
+            <tr>
+              <td>
+                Dynamic server rendering only; static page generation not
+                supported
+              </td>
+              <td>Settled</td>
+            </tr>
+            <tr>
+              <td>
+                Provider-only apps start without <code>CANVAS_SITE_URL</code>;
+                requests without a backend fail clearly
+              </td>
+              <td><span class="tag t-local">Approved local fix</span></td>
+            </tr>
+            <tr>
+              <td>
+                Proxy route is a frontend setting
+                (<code>CANVAS_JSONAPI_PROXY_PATH</code>), never chosen per
+                backend; no per-handler configuration
+              </td>
+              <td><span class="tag t-local">Approved local fix</span></td>
+            </tr>
+            <tr>
+              <td>
+                Proxy responses are not cacheable while a provider selects
+                backends
+              </td>
+              <td><span class="tag t-local">Approved local fix</span></td>
+            </tr>
+            <tr>
+              <td>
+                <code>CANVAS_EDITOR_ORIGINS</code> stays a separate, optional
+                framing policy; multi-backend setup guidance says to list every
+                editor (no new startup validation)
+              </td>
+              <td>
+                <span class="tag t-local">Approved local fix</span> (docs)
+              </td>
+            </tr>
+            <tr>
+              <td><code>CANVAS_JSONAPI_SITE_URL</code> kept</td>
+              <td>
+                <span class="tag t-local">Approved local fix</span> (docs)
+              </td>
+            </tr>
+            <tr>
+              <td>Draft sessions are bound to the backend that issued them</td>
+              <td><span class="tag t-mr">In MR !2000</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 12 -->
+      <h2 id="decisions">
+        <span class="step">12</span>What remains to decide or review
+      </h2>
+      <p>
+        One choice is open. It follows from a requirement that is not itself in
+        question: the preview session must be authenticated before the SDK
+        routes by it (<a href="#integrity">why</a>). No other product choice has
+        been identified.
+      </p>
+      <div class="decision">
+        <h3>
+          How to authenticate preview sessions
+          <span class="tag t-open">Open</span>
+        </h3>
+        <ul>
+          <li>
+            <strong>Signed cookie:</strong> stateless; needs a new persistent
+            secret shared by every replica; rotation ends live previews. The
+            secret is not approved.
+          </li>
+          <li>
+            <strong>Server-side store:</strong> no signing secret; needs a store
+            shared by every replica.
+          </li>
+          <li>
+            <strong>An existing app facility:</strong> reuse a suitable secret
+            or session service, integrated explicitly; no universal facility
+            exists across the adapters.
+          </li>
+          <li>
+            <strong>Scope:</strong> it is required where the session chooses the
+            backend (multi-backend previews). Using the same mechanism for
+            single-backend previews keeps one code path and also closes MR
+            !2000’s unsigned binding, but gives every previewing app the
+            mechanism’s setup cost.
+          </li>
+        </ul>
+        <p class="src">
+          The review’s earlier recommendation (sign every session with HMAC) is
+          one of these options, not the requirement. The reviewer is available
+          for a focused factual check of this section.
+        </p>
+      </div>
+      <div class="callout">
+        <strong>Not product choices</strong> Exact option names
+        (<code>editorUrls</code>, <code>defaultBackend</code>, the registration
+        signature), how the rejection appears to the browser, and how Next.js
+        obtains the page URL are settled in implementation and review.
+      </div>
+
+      <!-- 13 -->
+      <h2 id="validate">
+        <span class="step">13</span>Engineering validation
+        <span class="tag t-unv">Unverified</span>
+      </h2>
+      <p>
+        Work to do and test before the design is called done. None of it needs a
+        product decision unless a test fails in a way that changes the
+        mechanics.
+      </p>
+      <ul>
+        <li>
+          <strong>Next.js page URL:</strong> settle and test how pages obtain a
+          trustworthy <code>url</code>, including
+          <code>generateMetadata</code> and client-side navigation between
+          backends.
+        </li>
+        <li>
+          <strong>Session integrity</strong> (once a mechanism is chosen):
+          edited, unauthenticated and pre-existing sessions are rejected and
+          need activation again; a repointed id invalidates its sessions; every
+          replica accepts sessions any replica wrote; a missing secret or store
+          stops previews but not public rendering; an edited session never sends
+          a token to a backend that did not issue it.
+        </li>
+        <li>
+          <strong>Previews at shared paths:</strong> a brand-b editor previewing
+          <code>/</code> and <code>/node/1</code> sees brand-b’s drafts while
+          visitors see brand-a’s pages.
+        </li>
+        <li>
+          <strong>Editor URL matching:</strong> <code>baseUrl</code> by default
+          and <code>editorUrls</code> as an override, language-prefixed renew
+          URLs, install paths, segment boundaries, startup rejection of
+          ambiguous catalogs, <code>Origin</code> on sync.
+        </li>
+        <li>
+          <strong>Shared partitions:</strong> two editors on one registrable
+          domain in one browser — confirm the replaced preview recovers by
+          activating again.
+        </li>
+        <li>
+          <strong>Removed ids:</strong> a page opened before a deployment that
+          removed its id fails its data requests clearly, and recovers on
+          reload.
+        </li>
+        <li>
+          <strong>Hostnames:</strong> hosted platforms (Vercel, Netlify) and
+          common reverse proxies; Astro in production with
+          <code>security.allowedDomains</code>.
+        </li>
+        <li>
+          <strong>Adapters:</strong> run the registration end-to-end on Astro,
+          Nuxt, TanStack Start and the Angular template; pass the page URL into
+          Nuxt’s session-state route.
+        </li>
+      </ul>
+
+      <!-- 14 -->
+      <h2 id="glossary"><span class="step">14</span>Glossary and sources</h2>
+      <dl class="gloss">
+        <dt><code>drupalBackends</code></dt>
+        <dd>
+          The app’s trusted catalog of Drupal backends, keyed by stable string
+          ids.
+        </dd>
+        <dt>Backend id</dt>
+        <dd>
+          A catalog key such as <code>'brand-b'</code>. Travels in runtime
+          contexts and draft sessions; never a destination by itself.
+        </dd>
+        <dt>Backend provider</dt>
+        <dd>
+          <code>DrupalBackendProvider</code>: app server code mapping a page
+          <code>url</code> to a backend id; registered with
+          <code>setDrupalBackendProvider()</code>.
+        </dd>
+        <dt>Default backend</dt>
+        <dd>
+          The optional entry used when the provider returns
+          <code>undefined</code>.
+        </dd>
+        <dt><code>url</code></dt>
+        <dd>
+          The page URL a public render belongs to; the provider’s only input.
+        </dd>
+        <dt>Runtime context</dt>
+        <dd>
+          Serializable, credential-free configuration a component tree passes to
+          its browser JSON:API client; carries the backend id.
+        </dd>
+        <dt>Frontend URL</dt>
+        <dd>
+          The URL Drupal registers for the app and appends its own paths to.
+          Shared by all backends.
+        </dd>
+        <dt>Editor URL</dt>
+        <dd>
+          Where editors’ browsers reach a Drupal backend (origin plus install
+          path); used only to recognise CMS-started flows. The entry’s
+          <code>baseUrl</code> unless it lists <code>editorUrls</code>.
+        </dd>
+        <dt>Backend base URL</dt>
+        <dd>
+          Where the app’s server reaches that backend; assertions are redeemed
+          there.
+        </dd>
+        <dt>Assertion</dt>
+        <dd>
+          Short-lived token Drupal signs for the editor; verified only when
+          redeemed at a backend.
+        </dd>
+        <dt>Draft session</dt>
+        <dd>
+          The cookie that holds a preview’s token and the backend that issued
+          it.
+        </dd>
+        <dt>Proxy route</dt>
+        <dd>
+          The app’s fixed same-origin JSON:API path (default
+          <code>/api/canvas/jsonapi</code>).
+        </dd>
+        <dt><code>CANVAS_EDITOR_ORIGINS</code></dt>
+        <dd>
+          Existing optional setting: which editors may embed the app
+          (<code>frame-ancestors</code>); unrelated to selection.
+        </dd>
+      </dl>
+      <div class="src">
+        <p>
+          <strong>Canvas repository</strong>:
+          <code>packages/headless/src/server/flows.ts</code> (selection per
+          operation, activation redirect) ·
+          <code>packages/headless-react/src/jsonapi-runtime.tsx</code>,
+          <code>canvas-component-tree.tsx</code> (runtime context, per-tree
+          <code>jsonApi</code>) ·
+          <code>packages/drupal-canvas/src/jsonapi-client.ts</code> (proxy
+          transport) ·
+          <code>packages/drupal-canvas/src/FormattedText.tsx</code> (HTML
+          inserted as-is) ·
+          <code>packages/headless/src/page.ts</code> (Drupal-relative URIs) ·
+          <code>packages/headless-next/src/middleware.ts</code>,
+          <code>adapter.ts</code> (internal header) ·
+          <code
+            >packages/headless-embedded-preview/src/headlessPreviewNavigation.ts</code
+          >
+          (frontend base path) ·
+          <code>modules/canvas_headless/src/PreviewAssertionFactory.php</code>,
+          <code>Grant/PreviewAssertionGrant.php</code> (claims, redemption
+          checks) ·
+          <code>modules/canvas_headless/src/PreviewUrlGenerator.php</code>
+          (frontend URL plus <code>/api/draft</code>) ·
+          <code
+            >modules/canvas_headless/src/Controller/AssertionController.php</code
+          >
+          (entry path: alias kept, install path removed) ·
+          <code>ui/src/services/headlessComponentSync.ts</code> (sync without
+          cookies) · <code>packages/headless/src/server/cookies.ts</code>,
+          <code>draft-data.ts</code> (draft cookie attributes; plain JSON value)
+          ·
+          <code>packages/drupal-canvas/src/jsonapi-client-context.tsx</code>
+          (<code>useJsonApiClient()</code>) ·
+          <code>packages/headless/src/server/config.ts</code>
+          (<code>isDraftSessionForSite()</code>, the MR’s session binding).
+        </p>
+        <p>
+          <strong>Next.js</strong> (16.4.6 bundled docs and source; reproduction
+          on 16.2.12):
+          <a
+            href="https://nextjs.org/docs/app/api-reference/file-conventions/proxy"
+            >Proxy</a
+          >
+          ·
+          <a href="https://nextjs.org/docs/app/api-reference/functions/headers"
+            ><code>headers()</code></a
+          >
+          ·
+          <a
+            href="https://nextjs.org/docs/app/api-reference/file-conventions/layout"
+            >Layouts and query params</a
+          >
+          ·
+          <a
+            href="https://nextjs.org/docs/app/api-reference/file-conventions/instrumentation"
+            >Instrumentation</a
+          >
+          · <code>dist/server/lib/router-utils/resolve-routes.js</code> (request
+          URL host) · <code>dist/server/lib/server-ipc/utils.js</code> (stripped
+          internal headers).
+        </p>
+        <p>
+          <strong>Other frameworks</strong> (installed source): h3
+          <code>getRequestURL</code>/<code>getRequestHost</code>; srvx
+          <code>NodeRequestURL</code>; Astro <code>core/app/node.js</code> and
+          <code>validate-headers.js</code>.
+        </p>
+      </div>
+
+      <footer>
+        Explainer for Canvas work item 3592072. Code marked proposed shows
+        agreed shapes, not implemented APIs; option names and registration
+        syntax are not final.
+      </footer>
+    </div>
+  </body>
+</html>

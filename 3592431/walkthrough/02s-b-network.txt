@@ -1,0 +1,6 @@
+# 02s-b request log (agent-browser network log, request start in epoch seconds; Canvas API listing and publish only).
+# status None = no response (aborted by the test harness route).
+1795803991.476 GET /canvas/api/v0/config/pattern 200
+1795804032.373 POST /canvas/api/v0/auto-saves/publish 200
+1795804032.430 GET /canvas/api/v0/config/pattern None
+1795804048.577 GET /canvas/api/v0/config/pattern 200

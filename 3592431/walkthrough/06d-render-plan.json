@@ -1,0 +1,28 @@
+{
+  "title": "06d Supplement: renewal and recovery with request log",
+  "start": 0.2,
+  "end": 180.2,
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 59.4,
+      "text": "Pattern editor; 120 s demo tokens renew"
+    },
+    { "start": 59.4, "end": 63.4, "text": "Renewed (log: renewal POST 200)" },
+    {
+      "start": 63.4,
+      "end": 119.4,
+      "text": "Rule set: abort renewal=1 requests"
+    },
+    {
+      "start": 119.4,
+      "end": 174.0,
+      "text": "Renewal got no response: warning shown"
+    },
+    {
+      "start": 174.0,
+      "end": 180.2,
+      "text": "Expiry: activation mint 200, recovered"
+    }
+  ]
+}

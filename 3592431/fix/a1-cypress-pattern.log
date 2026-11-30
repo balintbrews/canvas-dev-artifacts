@@ -1,0 +1,84 @@
+# Cypress e2e: ui/tests/e2e/pattern.cy.js (non-headless test site) against the UI built from 37b3643b + a1-fix.diff
+## Run 1: environment failure before any test (site install in the before-all hook)
+  2 failing
+
+  1) Can save and load patterns
+       "before all" hook for "Can create and add pattern":
+     CypressError: `cy.exec('   php /home/hazelnut/workspace/drupal/web/core/scripts/test-site.php install --setup-file "/home/hazelnut/workspace/canvas/tests/src/TestSite/CanvasTestSetup.php" --install-profile "nightwatch_testing"  --base-url http://127.0.0.1:8080 --db-url mysql://<redacted>@127.0.0.1:3306/db --json')` failed because the command exited with a non-zero code.
+
+Pass `{failOnNonZeroExit: false}` to ignore exit code failures.
+
+Information about the failure:
+Code: 1
+
+Stderr:
+In CiModulePathTrait.php line 34:
+                                        
+  Cannot detect the modules directory.  
+                               ...
+
+https://on.cypress.io/exec
+
+Because this error occurred during a `before all` hook we are skipping the remaining tests in the current suite: `Can save and load patterns`
+
+Although you have test retries enabled, we do not retry tests when `before all` or `after all` hooks fail
+  From Your Spec Code:
+      at Context.eval (webpack://@drupal-canvas/ui/./tests/support/commands.js:166:9)
+
+  2) Can save and load patterns
+       "after all" hook for "Can create and add pattern":
+     Error: Error: Missing database prefix parameter, unable to uninstall Drupal (the initial install was probably unsuccessful).
+
+Because this error occurred during a `after all` hook we are skipping the remaining tests in the current suite: `Can save and load patterns`
+
+Although you have test retries enabled, we do not retry tests when `before all` or `after all` hooks fail
+      at Context.eval (webpack://@drupal-canvas/ui/./tests/support/commands.js:346:10)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+
+## Run 2: same command with DRUPAL_PROJECT_FOLDER=<drupal>/web/modules/contrib/canvas set for the process
+2. Set allowCypressEnv: false in your Cypress configuration to disable Cypress.env()
+Learn more: https://on.cypress.io/cypress-env-migration
+================================================================================
+  (Run Starting)
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        15.21.1                                                                        │
+  │ Browser:        Electron 138 (headless)                                                        │
+  │ Node Version:   v24.22.2 (/home/hazelnut/.hazelnut/releases/ee26b8ebc3521dca5ef985c8a0895ce08d │
+  │                 1a258e/root/usr/local/bin/node)                                                │
+  │ Specs:          1 found (pattern.cy.js)                                                        │
+  │ Searched:       tests/e2e/pattern.cy.js                                                        │
+  │ Experiments:    experimentalRunAllSpecs=true                                                   │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  Running:  pattern.cy.js                                                                   (1 of 1)
+  Can save and load patterns
+The setup file /home/hazelnut/workspace/canvas/tests/src/TestSite/CanvasTestSetup.php
+Extra modules 
+    ✓ Can create and add pattern (23185ms)
+  1 passing (25s)
+  (Results)
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     24 seconds                                                                       │
+  │ Spec Ran:     pattern.cy.js                                                                    │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+================================================================================
+  (Run Finished)
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  pattern.cy.js                            00:24        1        1        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:24        1        1        -        -        -  
+exit=0

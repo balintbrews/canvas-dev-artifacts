@@ -1,0 +1,6 @@
+# 02s-a request log (agent-browser network log, request start in epoch seconds; Canvas API listing and publish only).
+# status None = no response (aborted by the test harness route).
+# The harness delays issuing the listing request in the page, so the delayed GET starts ~6 s after the publish POST.
+1795803912.577 GET /canvas/api/v0/config/pattern 200
+1795803953.236 POST /canvas/api/v0/auto-saves/publish 200
+1795803959.277 GET /canvas/api/v0/config/pattern 200

@@ -1,0 +1,18 @@
+{
+  "title": "05b Preview-only user cannot view patterns",
+  "start": 0.2,
+  "end": 18.9,
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 6.2,
+      "text": "Preview-only user: pattern editor denied"
+    },
+    {
+      "start": 6.2,
+      "end": 13.9,
+      "text": "Draft session for / cannot load a pattern"
+    },
+    { "start": 13.9, "end": 18.9, "text": "Thumbnail route renders nothing" }
+  ]
+}

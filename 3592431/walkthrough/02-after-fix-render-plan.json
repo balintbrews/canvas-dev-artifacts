@@ -1,0 +1,53 @@
+{
+  "title": "02 after the A1 fix: edit, publish and reuse the pattern",
+  "start": 0.2,
+  "end": 82.0,
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 14.0,
+      "text": "Open the new pattern in the pattern editor"
+    },
+    {
+      "start": 14.0,
+      "end": 21.0,
+      "text": "Pattern editor previews via the frontend"
+    },
+    {
+      "start": 21.0,
+      "end": 30.0,
+      "text": "Edit the heading: auto-save updates preview"
+    },
+    { "start": 30.0, "end": 37.6, "text": "Back to a page editor" },
+    {
+      "start": 37.6,
+      "end": 43.1,
+      "text": "Thumbnail still shows the saved pattern"
+    },
+    {
+      "start": 43.1,
+      "end": 49.3,
+      "text": "Review and publish the pattern change"
+    },
+    {
+      "start": 49.3,
+      "end": 57.5,
+      "text": "Thumbnail now shows the published edit"
+    },
+    {
+      "start": 57.5,
+      "end": 68.0,
+      "text": "Fixed: Insert copies the published edit"
+    },
+    {
+      "start": 68.0,
+      "end": 77.8,
+      "text": "No reload needed: publish the page"
+    },
+    {
+      "start": 77.8,
+      "end": 82.0,
+      "text": "Public frontend page renders the edit"
+    }
+  ]
+}

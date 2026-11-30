@@ -1,0 +1,25 @@
+{
+  "title": "03a Schema upgrade: thumbnail, insert and editor agree",
+  "start": 0.2,
+  "end": 35.1,
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 5.7,
+      "text": "Stored: 3 tags at old version; now maxItems 2"
+    },
+    { "start": 5.7, "end": 8.8, "text": "Open the headless Patterns tab" },
+    {
+      "start": 8.8,
+      "end": 17.0,
+      "text": "Thumbnail renders the upgraded 2 tags"
+    },
+    { "start": 17.0, "end": 24.8, "text": "Insert copies the same 2 tags" },
+    {
+      "start": 24.8,
+      "end": 30.6,
+      "text": "Pattern editor (opened by URL) previews 2"
+    },
+    { "start": 30.6, "end": 35.1, "text": "Editor props also hold the 2 tags" }
+  ]
+}

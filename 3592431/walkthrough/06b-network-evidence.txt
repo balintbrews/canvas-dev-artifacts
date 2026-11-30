@@ -1,0 +1,7 @@
+[61351.103] POST http://127.0.0.1:8080/canvas-headless/assertion?entity_type=pattern&entity=frontend_feature_set (Fetch) 200
+[4AEAC12D9F4145138463DD30CF16506B] GET http://localhost:3000/api/draft?assertion=<redacted> (Document)
+[61351.174] POST http://127.0.0.1:8080/canvas-headless/assertion?path=%2F%3F_canvas_pattern%3Dfrontend_feature_set&entity_type=pattern&entity=frontend_feature_set&renewal=1 (Fetch) 200
+[58382.407] POST http://localhost:3000/api/draft/renew (Fetch) 200
+[61351.187] POST http://127.0.0.1:8080/canvas-headless/assertion?path=%2F%3F_canvas_pattern%3Dfrontend_feature_set&entity_type=pattern&entity=frontend_feature_set&renewal=1 (Fetch)
+[61351.198] POST http://127.0.0.1:8080/canvas-headless/assertion?path=%2F%3F_canvas_pattern%3Dfrontend_feature_set&entity_type=pattern&entity=frontend_feature_set (Fetch) 200
+[6F5D25DA94B1CFB514652B2191B01610] GET http://localhost:3000/api/draft?assertion=<redacted> (Document)

@@ -1,0 +1,22 @@
+{
+  "title": "06a Demo setup: short preview token lifetime",
+  "start": 0.0,
+  "end": 14.3,
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 3.5,
+      "text": "Preview token lifetime is 900 s by default"
+    },
+    {
+      "start": 3.5,
+      "end": 9.4,
+      "text": "Sandbox only: lower it to 120 s for the demo"
+    },
+    {
+      "start": 9.4,
+      "end": 14.3,
+      "text": "Restored to 900 s after the next clip"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "06b Pattern editor: session renewal and expiry recovery",
+  "start": 0.2,
+  "end": 180.8,
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 59.4,
+      "text": "Pattern editor; 120 s demo tokens renew"
+    },
+    {
+      "start": 59.4,
+      "end": 63.4,
+      "text": "Renewed: same pattern, new renew time"
+    },
+    {
+      "start": 63.4,
+      "end": 119.0,
+      "text": "Test harness now blocks renewal requests"
+    },
+    {
+      "start": 119.0,
+      "end": 174.0,
+      "text": "Renewal failed: editor shows a warning"
+    },
+    {
+      "start": 174.0,
+      "end": 180.8,
+      "text": "Expiry: preview restarts, pattern recovered"
+    }
+  ]
+}

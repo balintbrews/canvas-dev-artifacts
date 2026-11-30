@@ -1,0 +1,12 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.js:27:25). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /home/hazelnut/workspace/canvas/ui
+
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  17:45:44
+   Duration  946ms (transform 301ms, setup 115ms, import 623ms, tests 138ms, environment 382ms)
+

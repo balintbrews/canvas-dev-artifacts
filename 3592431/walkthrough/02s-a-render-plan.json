@@ -1,0 +1,35 @@
+{
+  "title": "02 supplement A: delayed listing refetch after publish",
+  "start": 0.2,
+  "end": 67.1,
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 9.0,
+      "text": "Open the pattern from the page editor"
+    },
+    { "start": 9.0, "end": 20.0, "text": "Edit the heading: auto-saved" },
+    { "start": 20.0, "end": 31.8, "text": "Back to the page editor" },
+    {
+      "start": 31.8,
+      "end": 40.4,
+      "text": "Test harness delays the listing 6 s; publish"
+    },
+    {
+      "start": 40.4,
+      "end": 46.9,
+      "text": "Refetch in flight: no stale item to insert"
+    },
+    {
+      "start": 46.9,
+      "end": 52.0,
+      "text": "Listing current: thumbnail shows the edit"
+    },
+    { "start": 52.0, "end": 63.7, "text": "Insert copies the published edit" },
+    {
+      "start": 63.7,
+      "end": 67.1,
+      "text": "Inserted copy has the published heading"
+    }
+  ]
+}

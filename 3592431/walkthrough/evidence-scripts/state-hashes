@@ -1,0 +1,4 @@
+#!/bin/bash
+# Runnable wrapper for state-hashes.php (read-only canonical SHA-256 of stored config, raw auto-save record, French override).
+DIR="$(cd "$(dirname "$0")" && pwd)"
+PATTERN_ID="$1" drush --root="${CANVAS_ENV_ROOT:-$HOME/workspace/drupal}/web" php:script "$DIR/state-hashes.php" 2>/dev/null

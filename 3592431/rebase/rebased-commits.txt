@@ -1,0 +1,6 @@
+44c0417013b60c1d9f7dd9ed78980366cef89806 Bálint Kléri | fix: normalize component versions in headless pattern previews
+d8167f151f66eb98c8124afd60d51c5b7f8bba31 Alexei Gorobet | 🤖 Show, preview and edit patterns in the Library and editor in headless mode
+8a1913ded59f5aa3ea62f360ea54cb86efadf3f6 Alexei Gorobet | 🤖 Add pattern previews to the headless SDK and framework adapters
+a5c2616e1ebd16b9645c9d5c0d53cbebe9ea3147 Alexei Gorobet | 🤖 Preview patterns through Canvas Headless content and assertion endpoints
+4eea331ba7da01dabaf285d2beec35ca86262e30 Alexei Gorobet | 🤖 Move the active headless frontend's component lookup into a hook
+4979f248bf4d25b1e606e25a8bd072e821472b35 Alexei Gorobet | 🤖 Check headless preview access to config entities in one helper

@@ -1,0 +1,166 @@
+diff --git a/modules/canvas_headless/src/CanvasContentEntityRenderer.php b/modules/canvas_headless/src/CanvasContentEntityRenderer.php
+index 155fb1dd..78caa96b 100644
+--- a/modules/canvas_headless/src/CanvasContentEntityRenderer.php
++++ b/modules/canvas_headless/src/CanvasContentEntityRenderer.php
+@@ -5,6 +5,7 @@ declare(strict_types=1);
+ namespace Drupal\canvas_headless;
+ 
+ use Drupal\canvas\AutoSave\AutoSaveManager;
++use Drupal\canvas\ComponentSource\ComponentSourceManager;
+ use Drupal\canvas\Entity\ComponentTreeConfigEntityBase;
+ use Drupal\canvas\Entity\ComponentTreeEntityInterface;
+ use Drupal\canvas\Entity\ContentTemplate;
+@@ -31,6 +32,7 @@ final class CanvasContentEntityRenderer {
+     private readonly AutoSaveManager $autoSaveManager,
+     private readonly PageVariantResolver $pageVariantResolver,
+     private readonly ConfigFactoryInterface $configFactory,
++    private readonly ComponentSourceManager $componentSourceManager,
+   ) {}
+ 
+   /**
+@@ -272,7 +274,8 @@ final class CanvasContentEntityRenderer {
+    * \Drupal\canvas\Entity\Pattern::normalizeForClientSide(). The pattern
+    * editor renders the auto-saved tree. Library previews exclude auto-saves to
+    * render the saved tree, which is what inserting the pattern copies. Both
+-   * render as editor previews.
++   * render as editor previews, with component instances updated to the active
++   * component versions, as the editor and the Library serve them.
+    *
+    * @return array{build: array, cacheability: \Drupal\Core\Cache\CacheableMetadata}
+    *   The pattern render array and its cacheability.
+@@ -292,9 +295,16 @@ final class CanvasContentEntityRenderer {
+       }
+     }
+ 
++    // Inserting a pattern copies its component instances updated to the active
++    // component versions, so render the same inputs. Update a copy in memory:
++    // previews must never change the stored pattern or its auto-save.
++    // @see \Drupal\canvas\Controller\ApiConfigControllers::normalize()
++    $pattern = clone $pattern;
++    $tree = self::previewComponentTree($pattern, $preview_language);
++    $this->componentSourceManager->updateComponentInstances($tree);
++
+     return [
+-      'build' => self::previewComponentTree($pattern, $preview_language)
+-        ->toRenderable($pattern, isPreview: TRUE),
++      'build' => $tree->toRenderable($pattern, isPreview: TRUE),
+       'cacheability' => $cacheability,
+     ];
+   }
+diff --git a/modules/canvas_headless/tests/src/Kernel/CanvasContentControllerTest.php b/modules/canvas_headless/tests/src/Kernel/CanvasContentControllerTest.php
+index a1e5062d..56dbe80c 100644
+--- a/modules/canvas_headless/tests/src/Kernel/CanvasContentControllerTest.php
++++ b/modules/canvas_headless/tests/src/Kernel/CanvasContentControllerTest.php
+@@ -9,6 +9,7 @@ namespace Drupal\Tests\canvas_headless\Kernel;
+ use Drupal\canvas\AutoSave\AutoSaveManager;
+ use Drupal\canvas\CanvasClientCapabilities;
+ use Drupal\canvas\CodeComponentDataProvider;
++use Drupal\canvas\ComponentSource\ComponentSourceManager;
+ use Drupal\canvas\Entity\Component;
+ use Drupal\canvas\Entity\ContentTemplate;
+ use Drupal\canvas\Entity\JavaScriptComponent;
+@@ -1147,6 +1148,104 @@ final class CanvasContentControllerTest extends CanvasKernelTestBase {
+     ]);
+   }
+ 
++  /**
++   * Tests that pattern previews render upgraded component instances.
++   *
++   * Inserting a pattern copies its component instances updated to the active
++   * component versions, so its previews must render the same inputs, without
++   * changing the stored pattern or its auto-save.
++   *
++   * @see \Drupal\canvas\Controller\ApiConfigControllers::normalize()
++   */
++  public function testPatternPreviewRendersUpgradedComponentInstances(): void {
++    $tags_component = JavaScriptComponent::create([
++      'machineName' => 'canvas_headless_tags',
++      'name' => 'Canvas Headless tags',
++      'status' => TRUE,
++      'type' => 'external',
++      'props' => [
++        'tags' => [
++          'type' => 'array',
++          'title' => 'Tags',
++          'items' => ['type' => 'string'],
++          'maxItems' => 3,
++          'examples' => [['Alpha', 'Beta', 'Gamma']],
++        ],
++      ],
++      'required' => [],
++      'slots' => [],
++      'dataDependencies' => [],
++    ]);
++    self::assertEntityIsValid($tags_component);
++    $tags_component->save();
++    $component = Component::load('js.canvas_headless_tags');
++    self::assertInstanceOf(Component::class, $component);
++    $original_version = $component->getActiveVersion();
++    $tree = static fn (array $tags): array => [
++      [
++        'uuid' => '6a1f0c2e-8b3d-4e5f-9a7b-2c4d6e8f0a1b',
++        'component_id' => 'js.canvas_headless_tags',
++        'component_version' => $original_version,
++        'inputs' => ['tags' => $tags],
++      ],
++    ];
++    $pattern = Pattern::create([
++      'id' => 'tags',
++      'label' => 'Tags',
++      'component_tree' => $tree(['Alpha', 'Beta', 'Gamma']),
++    ]);
++    self::assertEntityIsValid($pattern);
++    $pattern->save();
++    $draft = Pattern::load('tags');
++    self::assertInstanceOf(Pattern::class, $draft);
++    $draft->set('component_tree', $tree(['Delta', 'Epsilon', 'Zeta']));
++    $auto_save_manager = $this->container->get(AutoSaveManager::class);
++    $auto_save_manager->saveEntity($draft);
++    $stored_tree = Pattern::load('tags')?->get('component_tree');
++    $stored_auto_save = $auto_save_manager->getAutoSaveEntity($draft)->entity;
++    self::assertInstanceOf(Pattern::class, $stored_auto_save);
++    $stored_auto_save_tree = $stored_auto_save->get('component_tree');
++
++    // Tightening maxItems is a compatible change: instances are truncated.
++    $props = $tags_component->getProps();
++    self::assertIsArray($props);
++    $props['tags']['maxItems'] = 2;
++    $props['tags']['examples'] = [['Alpha', 'Beta']];
++    $tags_component->setProps($props)->save();
++    $component = Component::load('js.canvas_headless_tags');
++    self::assertInstanceOf(Component::class, $component);
++    self::assertNotSame($original_version, $component->getActiveVersion());
++
++    // Inserting the pattern copies the upgraded saved instances.
++    $saved_tree = Pattern::load('tags')?->getComponentTree();
++    self::assertNotNull($saved_tree);
++    $this->container->get(ComponentSourceManager::class)->updateComponentInstances($saved_tree);
++    self::assertSameInputs(['tags' => ['Alpha', 'Beta']], $saved_tree->get(0)?->getInputs());
++
++    $page_uri = '/page/' . $this->createPage()->id();
++    $this->setCurrentAccount($this->createTokenAccount(with_preview_scope: TRUE));
++    foreach ([
++      // Library thumbnails render what inserting the pattern copies.
++      [[CanvasContentApiRequest::EXCLUDE_AUTO_SAVE_QUERY => 'true'], ['Alpha', 'Beta']],
++      // The pattern editor renders its upgraded auto-save.
++      [[], ['Delta', 'Epsilon']],
++    ] as [$preview_context, $expected_tags]) {
++      $response = $this->renderContentPath($page_uri, [
++        CanvasContentApiRequest::PATTERN_PREVIEW_QUERY => 'tags',
++      ] + $preview_context);
++      $data = self::responseData($response);
++      self::assertSame('js-canvas-headless-tags', $data['content']['element']);
++      self::assertSame($expected_tags, $data['content']['props']['tags']);
++      self::assertContains('config:canvas.component.js.canvas_headless_tags', $response->getCacheableMetadata()->getCacheTags());
++    }
++
++    // Previews never persist the upgrade.
++    self::assertSame($stored_tree, Pattern::load('tags')?->get('component_tree'));
++    $auto_save = $auto_save_manager->getAutoSaveEntity($draft)->entity;
++    self::assertInstanceOf(Pattern::class, $auto_save);
++    self::assertSame($stored_auto_save_tree, $auto_save->get('component_tree'));
++  }
++
+   /**
+    * Tests SDC, block, and local JavaScript component rendering.
+    */

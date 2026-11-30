@@ -1,0 +1,5 @@
+#!/bin/bash
+# Runnable wrapper for preview-access-log.php. Equivalent to the helper used on camera (that copy lived in the
+# session scratchpad and called the same PHP file by absolute path).
+DIR="$(cd "$(dirname "$0")" && pwd)"
+SINCE="$1" drush --root="${CANVAS_ENV_ROOT:-$HOME/workspace/drupal}/web" php:script "$DIR/preview-access-log.php" 2>/dev/null

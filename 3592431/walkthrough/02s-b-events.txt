@@ -1,0 +1,10 @@
+1795804023.708 19957842.321 harness route abort GET listing ON
+1795804032.349 19957850.962 publish clicked (abort)
+1795804032.446 19957851.059 state list(4) items=
+1795804032.773 19957851.385 state error items=
+1795804037.725 19957856.337 Try again clicked
+1795804038.767 19957857.379 state after Try again: error
+1795804041.301 19957859.914 harness route abort OFF
+1795804041.742 19957860.355 reload
+1795804048.705 19957867.319 state list(4) items=@e1612
+1795804062.845 19957881.459 inserted copy's Heading field: Walkthrough cards, failed refresh

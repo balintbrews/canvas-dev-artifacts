@@ -1,0 +1,59 @@
+{
+  "title": "02 Edit, publish and reuse the pattern",
+  "start": 0.2,
+  "end": 104.4,
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 14.0,
+      "text": "Open the new pattern in the pattern editor"
+    },
+    {
+      "start": 14.0,
+      "end": 20.9,
+      "text": "Pattern editor previews via the frontend"
+    },
+    {
+      "start": 20.9,
+      "end": 30.0,
+      "text": "Edit the heading: auto-save updates preview"
+    },
+    { "start": 30.0, "end": 37.2, "text": "Back to a page editor" },
+    {
+      "start": 37.2,
+      "end": 42.7,
+      "text": "Thumbnail still shows the saved pattern"
+    },
+    {
+      "start": 42.7,
+      "end": 49.0,
+      "text": "Review and publish the pattern change"
+    },
+    {
+      "start": 49.0,
+      "end": 57.0,
+      "text": "Thumbnail now shows the published edit"
+    },
+    {
+      "start": 57.0,
+      "end": 67.5,
+      "text": "Issue A1: Insert used a stale cached copy"
+    },
+    {
+      "start": 67.5,
+      "end": 74.5,
+      "text": "Reload, then delete the stale copy"
+    },
+    {
+      "start": 74.5,
+      "end": 88.6,
+      "text": "Insert again: published version copied"
+    },
+    { "start": 88.6, "end": 98.1, "text": "Publish the page" },
+    {
+      "start": 98.1,
+      "end": 104.4,
+      "text": "Public frontend page renders the pattern"
+    }
+  ]
+}

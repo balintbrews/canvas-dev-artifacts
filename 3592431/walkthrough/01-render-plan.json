@@ -1,0 +1,33 @@
+{
+  "title": "01 Create a pattern from frontend components",
+  "start": 0.2,
+  "end": 31.1,
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 4.1,
+      "text": "Page built from Next.js frontend components"
+    },
+    {
+      "start": 4.1,
+      "end": 13.1,
+      "text": "Right-click: create a pattern in the UI"
+    },
+    { "start": 13.1, "end": 18.0, "text": "Pattern saved to the Library" },
+    {
+      "start": 18.0,
+      "end": 22.4,
+      "text": "Patterns tab: frontend-component patterns"
+    },
+    {
+      "start": 22.4,
+      "end": 27.2,
+      "text": "Hover: thumbnail rendered by the frontend"
+    },
+    {
+      "start": 27.2,
+      "end": 31.1,
+      "text": "Multi-root pattern: heading and card set"
+    }
+  ]
+}

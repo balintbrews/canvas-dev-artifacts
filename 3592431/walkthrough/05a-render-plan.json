@@ -1,0 +1,22 @@
+{
+  "title": "05a Admin draft preview: enabled, disabled and missing patterns",
+  "start": 0.2,
+  "end": 16.4,
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 6.2,
+      "text": "Enabled pattern renders in draft preview"
+    },
+    {
+      "start": 6.2,
+      "end": 11.4,
+      "text": "Disabled pattern: denied (Drupal 403)"
+    },
+    {
+      "start": 11.4,
+      "end": 16.4,
+      "text": "Missing pattern: not found (Drupal 404)"
+    }
+  ]
+}

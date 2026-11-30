@@ -1,0 +1,75 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.js:27:25). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /home/hazelnut/workspace/canvas/ui
+
+ ❯ src/components/list/PatternList.test.tsx (4 tests | 1 failed) 26ms
+     × hides listed patterns while the listing is fetched again 5ms
+ ❯ src/services/pendingChangesApi.test.ts (9 tests | 1 failed) 72ms
+     × fetches the pattern listing again after publishing a pattern 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/services/pendingChangesApi.test.ts > publishAllPendingChanges > fetches the pattern listing again after publishing a pattern
+AssertionError: expected { listingFetches: +0, name: 'Cards A' } to deeply equal { listingFetches: 1, name: 'Cards B' }
+
+- Expected
++ Received
+
+  {
+-   "listingFetches": 1,
+-   "name": "Cards B",
++   "listingFetches": 0,
++   "name": "Cards A",
+  }
+
+ ❯ src/services/pendingChangesApi.test.ts:261:63
+    259|     // Inserting a pattern copies it from the listing, so the listing …
+    260|     // hold the published version, not the one before publishing.
+    261|     expect(await publishWithPatternListing(publishedPattern)).toEqual({
+       |                                                               ^
+    262|       listingFetches: 1,
+    263|       name: 'Cards B',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/list/PatternList.test.tsx > PatternList > hides listed patterns while the listing is fetched again
+TestingLibraryElementError: Unable to find an element with the text: Loading patterns. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <span>
+        Frontend cards
+      </span>
+      <span>
+        Cards with a block
+      </span>
+      <span>
+        Other frontend cards
+      </span>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError ../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/list/PatternList.test.tsx:160:19
+    158|     render(<PatternList searchTerm="" />);
+    159|
+    160|     expect(screen.getByText('Loading patterns')).toBeInTheDocument();
+       |                   ^
+    161|     expect(screen.queryByText('Frontend cards')).not.toBeInTheDocument…
+    162|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 11 passed (13)
+   Start at  17:45:42
+   Duration  901ms (transform 352ms, setup 113ms, import 659ms, tests 98ms, environment 350ms)
+

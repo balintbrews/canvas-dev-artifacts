@@ -1,0 +1,17 @@
+{
+  "title": "06c Demo cleanup: token lifetime restored",
+  "start": 0.0,
+  "end": 14.22,
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 3.5,
+      "text": "Demo lifetime still 120 s"
+    },
+    {
+      "start": 3.5,
+      "end": 14.22,
+      "text": "Restored to the 900 s default"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# 02-after-fix request log (agent-browser network log, request start in epoch seconds; Canvas API listing and publish only).
+# The listing GETs below were captured right after the pattern publish; a query of the same log after the whole take (after the page publish) returned the same two GETs.
+1795802812.801 GET /canvas/api/v0/config/pattern 200
+1795802856.100 GET /canvas/api/v0/config/pattern 200
+1795802855.982 POST /canvas/api/v0/auto-saves/publish 200
+1795802882.344 POST /canvas/api/v0/auto-saves/publish 200
+# Pattern publish at .982 -> listing GET at 856.100 (+0.118 s). Page publish at 882.344 -> no listing GET.

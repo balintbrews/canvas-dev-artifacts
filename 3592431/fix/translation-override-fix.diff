@@ -1,0 +1,91 @@
+diff --git a/modules/canvas_headless/src/CanvasContentEntityRenderer.php b/modules/canvas_headless/src/CanvasContentEntityRenderer.php
+index 78caa96b..635fb16f 100644
+--- a/modules/canvas_headless/src/CanvasContentEntityRenderer.php
++++ b/modules/canvas_headless/src/CanvasContentEntityRenderer.php
+@@ -296,11 +296,14 @@ final class CanvasContentEntityRenderer {
+     }
+ 
+     // Inserting a pattern copies its component instances updated to the active
+-    // component versions, so render the same inputs. Update a copy in memory:
+-    // previews must never change the stored pattern or its auto-save.
++    // component versions, so render the same inputs. Update only the rendered
++    // tree, detached from the pattern: previews must never change the stored
++    // pattern or its auto-save, and patterns have no staged translations to
++    // reconcile.
+     // @see \Drupal\canvas\Controller\ApiConfigControllers::normalize()
+-    $pattern = clone $pattern;
++    // @see \Drupal\canvas\Entity\StagedLanguageConfigOverride
+     $tree = self::previewComponentTree($pattern, $preview_language);
++    $tree->setContext(NULL, NULL);
+     $this->componentSourceManager->updateComponentInstances($tree);
+ 
+     return [
+diff --git a/modules/canvas_headless/tests/src/Kernel/CanvasContentControllerTest.php b/modules/canvas_headless/tests/src/Kernel/CanvasContentControllerTest.php
+index 56dbe80c..483227e4 100644
+--- a/modules/canvas_headless/tests/src/Kernel/CanvasContentControllerTest.php
++++ b/modules/canvas_headless/tests/src/Kernel/CanvasContentControllerTest.php
+@@ -1153,11 +1153,15 @@ final class CanvasContentControllerTest extends CanvasKernelTestBase {
+    *
+    * Inserting a pattern copies its component instances updated to the active
+    * component versions, so its previews must render the same inputs, without
+-   * changing the stored pattern or its auto-save.
++   * changing the stored pattern, its auto-save, or a language override.
++   * Patterns do not support translations, but their config may still have a
++   * language override, which the default-language preview must not touch.
+    *
+    * @see \Drupal\canvas\Controller\ApiConfigControllers::normalize()
++   * @see \Drupal\canvas\Entity\StagedLanguageConfigOverride
+    */
+-  public function testPatternPreviewRendersUpgradedComponentInstances(): void {
++  #[DataProvider('providerPatternPreviewLanguageOverride')]
++  public function testPatternPreviewRendersUpgradedComponentInstances(bool $with_language_override): void {
+     $tags_component = JavaScriptComponent::create([
+       'machineName' => 'canvas_headless_tags',
+       'name' => 'Canvas Headless tags',
+@@ -1222,6 +1226,18 @@ final class CanvasContentControllerTest extends CanvasKernelTestBase {
+     $this->container->get(ComponentSourceManager::class)->updateComponentInstances($saved_tree);
+     self::assertSameInputs(['tags' => ['Alpha', 'Beta']], $saved_tree->get(0)?->getInputs());
+ 
++    $language_override = NULL;
++    if ($with_language_override) {
++      ConfigurableLanguage::createFromLangcode('fr')->save();
++      $language_manager = $this->container->get(LanguageManagerInterface::class);
++      self::assertInstanceOf(ConfigurableLanguageManagerInterface::class, $language_manager);
++      $language_override = $language_manager->getLanguageConfigOverride('fr', 'canvas.pattern.tags');
++      $language_override
++        ->set('component_tree.6a1f0c2e-8b3d-4e5f-9a7b-2c4d6e8f0a1b.inputs.tags', ['Un', 'Deux', 'Trois'])
++        ->save();
++    }
++    $stored_language_override = $language_override?->get();
++
+     $page_uri = '/page/' . $this->createPage()->id();
+     $this->setCurrentAccount($this->createTokenAccount(with_preview_scope: TRUE));
+     foreach ([
+@@ -1244,6 +1260,27 @@ final class CanvasContentControllerTest extends CanvasKernelTestBase {
+     $auto_save = $auto_save_manager->getAutoSaveEntity($draft)->entity;
+     self::assertInstanceOf(Pattern::class, $auto_save);
+     self::assertSame($stored_auto_save_tree, $auto_save->get('component_tree'));
++    if ($with_language_override) {
++      $language_manager = $this->container->get(LanguageManagerInterface::class);
++      self::assertInstanceOf(ConfigurableLanguageManagerInterface::class, $language_manager);
++      self::assertSame(
++        $stored_language_override,
++        $language_manager->getLanguageConfigOverride('fr', 'canvas.pattern.tags')->get(),
++      );
++    }
++  }
++
++  /**
++   * Provides pattern preview cases without and with a language override.
++   *
++   * @return array<string, array{bool}>
++   *   Whether the pattern config has a French language override.
++   */
++  public static function providerPatternPreviewLanguageOverride(): array {
++    return [
++      'no language override' => [FALSE],
++      'French language override' => [TRUE],
++    ];
+   }
+ 
+   /**

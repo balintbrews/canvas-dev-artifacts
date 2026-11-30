@@ -1,0 +1,40 @@
+diff --git a/ui/src/components/list/PatternList.test.tsx b/ui/src/components/list/PatternList.test.tsx
+index a2b5a34a..8fe143db 100644
+--- a/ui/src/components/list/PatternList.test.tsx
++++ b/ui/src/components/list/PatternList.test.tsx
+@@ -108,13 +108,15 @@ describe('PatternList', () => {
+       assertionUrl: '/canvas-headless/assertion',
+     });
+     queryMocks.frontends.mockReturnValue({
+-      data: [
+-        {
+-          url: 'https://frontend.example',
+-          components: ['js.collection', 'js.card'],
+-        },
+-        { url: 'https://other.example', components: ['js.other_card'] },
+-      ],
++      data: {
++        frontends: [
++          {
++            url: 'https://frontend.example',
++            components: ['js.collection', 'js.card'],
++          },
++          { url: 'https://other.example', components: ['js.other_card'] },
++        ],
++      },
+       error: undefined,
+       isLoading: false,
+     });
+diff --git a/ui/src/hooks/useActiveFrontendComponentIds.ts b/ui/src/hooks/useActiveFrontendComponentIds.ts
+index bd321e3d..d3b1f6fc 100644
+--- a/ui/src/hooks/useActiveFrontendComponentIds.ts
++++ b/ui/src/hooks/useActiveFrontendComponentIds.ts
+@@ -26,7 +26,7 @@ export function useActiveFrontendComponentIds() {
+     if (!headlessSettings) {
+       return null;
+     }
+-    const activeFrontend = configuredFrontends?.find(
++    const activeFrontend = configuredFrontends?.frontends.find(
+       (frontend) =>
+         normalizeFrontendUrl(frontend.url) === headlessSettings.frontendUrl,
+     );

@@ -1,0 +1,60 @@
+# Full UI vitest runs (cd ui && npx vitest run). Patched = 37b3643b + a1-fix.diff; base = 37b3643b with the four files stashed.
+## patched run 0
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+This error originated in "src/components/frontendSelect/FrontendSelect.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+ Test Files  97 passed (97)
+      Tests  1037 passed (1037)
+     Errors  1 error
+## patched run 1
+ Test Files  97 passed (97)
+      Tests  1037 passed (1037)
+## patched run 2
+ Test Files  97 passed (97)
+      Tests  1037 passed (1037)
+## patched run 3
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+This error originated in "src/components/frontendSelect/FrontendSelect.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+ Test Files  97 passed (97)
+      Tests  1037 passed (1037)
+     Errors  1 error
+## base run 1
+ Test Files  97 passed (97)
+      Tests  1032 passed (1032)
+## base run 2
+ Test Files  97 passed (97)
+      Tests  1032 passed (1032)
+## base run 3
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+This error originated in "src/components/frontendSelect/FrontendSelect.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+ Test Files  97 passed (97)
+      Tests  1032 passed (1032)
+     Errors  1 error
+## base run 4
+ Test Files  97 passed (97)
+      Tests  1032 passed (1032)
+## base run 5
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+This error originated in "src/components/frontendSelect/FrontendSelect.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+ Test Files  97 passed (97)
+      Tests  1032 passed (1032)
+     Errors  1 error
+
+## The intermittent unhandled error (both trees), from patched run 0:
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+ReferenceError: document is not defined
+ ❯ Timeout._onTimeout src/services/baseQuery.ts:52:9
+     50|     setTimeout(() => {
+     51|       if (canvasSettings.canvasLayoutRequestInProgress.length === 0) {
+     52|         document.body.removeAttribute('data-canvas-layout-request-in-p…
+       |         ^
+     53|       }
+     54|     }, 10);
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ process.processTimers node:internal/timers:618:7
+
+This error originated in "src/components/frontendSelect/FrontendSelect.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.

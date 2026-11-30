@@ -1,0 +1,10 @@
+# Range-diff of the 2026-11-30 rebase: b8193c29..ea5d3c3b (published) vs a5476fb8..66b4a8e8 (rebased onto 1.x a5476fb8)
+
+1:  4979f248 = 1:  56812c93 🤖 Check headless preview access to config entities in one helper
+2:  4eea331b = 2:  868f5d5a 🤖 Move the active headless frontend's component lookup into a hook
+3:  a5c2616e = 3:  d347c720 🤖 Preview patterns through Canvas Headless content and assertion endpoints
+4:  8a1913de = 4:  d2790b4d 🤖 Add pattern previews to the headless SDK and framework adapters
+5:  d8167f15 = 5:  601bcf19 🤖 Show, preview and edit patterns in the Library and editor in headless mode
+6:  44c04170 = 6:  dce8eeb4 fix: normalize component versions in headless pattern previews
+7:  37b3643b = 7:  b3c51aa6 fix: keep pattern preview normalization off translation staging
+8:  ea5d3c3b = 8:  66b4a8e8 fix: refresh the pattern list after publishing a pattern

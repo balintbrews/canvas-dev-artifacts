@@ -1,0 +1,18 @@
+{
+  "title": "04b Non-headless editor: Patterns tab unaffected",
+  "start": 0.2,
+  "end": 13.8,
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 4.5,
+      "text": "Editor without headless preview access"
+    },
+    { "start": 4.5, "end": 6.3, "text": "Components: Drupal components only" },
+    {
+      "start": 6.3,
+      "end": 13.8,
+      "text": "Patterns: all enabled, incl. Drupal SDC ones"
+    }
+  ]
+}

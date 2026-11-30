@@ -1,0 +1,41 @@
+{
+  "title": "02 supplement B: failed listing refetch after publish",
+  "start": 0.2,
+  "end": 76.7,
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 9.0,
+      "text": "Open the pattern from the page editor"
+    },
+    { "start": 9.0, "end": 20.0, "text": "Edit the heading: auto-saved" },
+    { "start": 20.0, "end": 32.1, "text": "Back to the page editor" },
+    {
+      "start": 32.1,
+      "end": 40.7,
+      "text": "Test harness aborts the listing; publish"
+    },
+    {
+      "start": 40.7,
+      "end": 46.0,
+      "text": "Refetch failed: error card, no stale list"
+    },
+    {
+      "start": 46.0,
+      "end": 49.6,
+      "text": "Try again keeps the error (existing)"
+    },
+    { "start": 49.6, "end": 55.0, "text": "Harness off; reload the editor" },
+    {
+      "start": 55.0,
+      "end": 66.0,
+      "text": "Listing loads: thumbnail shows the edit"
+    },
+    { "start": 66.0, "end": 73.2, "text": "Insert copies the published edit" },
+    {
+      "start": 73.2,
+      "end": 76.7,
+      "text": "Inserted copy has the published heading"
+    }
+  ]
+}

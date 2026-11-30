@@ -1,0 +1,19 @@
+{
+  "title": "MR !2113 P2 fix: thumbnail now matches insert",
+  "start": 0.2,
+  "end": 21.7,
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 6.0,
+      "text": "Stored pattern: 3 tags; schema now maxItems 2"
+    },
+    { "start": 6.0, "end": 8.9, "text": "Open the headless Patterns tab" },
+    {
+      "start": 8.9,
+      "end": 16.4,
+      "text": "Thumbnail renders the upgraded 2 tags"
+    },
+    { "start": 16.4, "end": 21.7, "text": "Insert copies the same 2 tags" }
+  ]
+}

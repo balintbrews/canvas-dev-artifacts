@@ -1,0 +1,32 @@
+{
+  "title": "03b Stored data after previews; add a language override",
+  "start": 0.0,
+  "end": 21.5,
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 3.7,
+      "text": "Read-only Drupal API query after 03a"
+    },
+    {
+      "start": 3.7,
+      "end": 6.7,
+      "text": "Stored config: still 3 tags, old version"
+    },
+    {
+      "start": 6.7,
+      "end": 9.7,
+      "text": "Auto-save came from the 03a editor load"
+    },
+    {
+      "start": 9.7,
+      "end": 16.5,
+      "text": "Add a French config override (test fixture)"
+    },
+    {
+      "start": 16.5,
+      "end": 21.5,
+      "text": "Override present; stored tags unchanged"
+    }
+  ]
+}

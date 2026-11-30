@@ -1,0 +1,12 @@
+# A1 static checks on the local patch (base 37b3643b + uncommitted diff a1-fix.diff), 2026-11-27T18:43:41Z
+$ (ui) npx tsc --noEmit -p .
+exit=0
+$ npx eslint <4 files>
+exit=0
+$ npx prettier --check <4 files>
+Checking formatting...
+All matched files use Prettier code style!
+exit=0
+$ npx cspell --no-progress <4 files>
+CSpell: Files checked: 4, Issues found: 0 in 0 files.
+exit=0

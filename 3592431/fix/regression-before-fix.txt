@@ -1,0 +1,8 @@
+--- Expected
++++ Actual
++    2 => 'Gamma',
+/home/hazelnut/workspace/canvas/modules/canvas_headless/tests/src/Kernel/CanvasContentControllerTest.php:1238
+  /home/hazelnut/workspace/canvas/modules/canvas_headless/tests/src/Kernel/CanvasContentControllerTest.php:1160
+  /home/hazelnut/workspace/canvas/modules/canvas_headless/tests/src/Kernel/CanvasContentControllerTest.php:1160
+  /home/hazelnut/workspace/canvas/modules/canvas_headless/tests/src/Kernel/CanvasContentControllerTest.php:1160
+  /home/hazelnut/workspace/canvas/modules/canvas_headless/tests/src/Kernel/CanvasContentControllerTest.php:1160

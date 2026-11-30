@@ -1,0 +1,19 @@
+{
+  "title": "MR !2113 P2: saved thumbnail vs insert after schema change",
+  "start": 0.2,
+  "end": 21.4,
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 5.8,
+      "text": "Pattern saved with 3 tags; now maxItems is 2"
+    },
+    { "start": 5.8, "end": 8.6, "text": "Open the headless Patterns tab" },
+    {
+      "start": 8.6,
+      "end": 16.2,
+      "text": "Thumbnail renders the stored 3 tags"
+    },
+    { "start": 16.2, "end": 21.4, "text": "Insert copies the upgraded 2 tags" }
+  ]
+}

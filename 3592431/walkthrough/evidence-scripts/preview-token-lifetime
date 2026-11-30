@@ -1,0 +1,5 @@
+#!/bin/bash
+# Runnable wrapper for preview-token-lifetime.php. Equivalent to the helper used on camera (that copy lived in the
+# session scratchpad and called the same PHP file by absolute path).
+DIR="$(cd "$(dirname "$0")" && pwd)"
+NEW_TTL="${1:-}" drush --root="${CANVAS_ENV_ROOT:-$HOME/workspace/drupal}/web" php:script "$DIR/preview-token-lifetime.php" 2>/dev/null

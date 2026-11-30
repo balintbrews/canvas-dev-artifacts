@@ -1,0 +1,22 @@
+{
+  "title": "03c Language override present: default previews render",
+  "start": 2.3,
+  "end": 17.7,
+  "captions": [
+    {
+      "start": 2.3,
+      "end": 7.4,
+      "text": "Pattern editor entry path renders 2 tags"
+    },
+    {
+      "start": 7.4,
+      "end": 12.7,
+      "text": "Thumbnail route renders the saved 2 tags"
+    },
+    {
+      "start": 12.7,
+      "end": 17.7,
+      "text": "French pattern preview: unsupported"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+#!/bin/bash
+# Requests a pattern preview from the frontend using a draft-session cookie jar (Netscape format, path in
+# COOKIE_JAR; never printed) and prints the HTTP status and the rendered QA tags. Equivalent to the helper
+# used on camera, which read the jar from a private scratch directory.
+: "${COOKIE_JAR:?set COOKIE_JAR to a draft-session cookie jar}"
+case "$1" in editor) P="/?_canvas_pattern=$2";; thumbnail) P="/api/canvas/component-preview?patternId=$2";; *) echo "usage: $0 editor|thumbnail <pattern>"; exit 2;; esac
+TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+CODE=$(curl -s -b "$COOKIE_JAR" -o "$TMP/body.html" -w '%{http_code}' "${FRONTEND_URL:-http://localhost:3000}$P")
+python3 -I - "$P" "$CODE" "$TMP/body.html" <<'PY'
+import re,sys
+html=open(sys.argv[3],errors='ignore').read()
+m=re.search(r'<ul[^>]*data-qa-tag-count="(\d+)"[^>]*>(.*?)</ul>',html,re.S)
+tags=re.findall(r'<li[^>]*>([^<]*)</li>',m.group(2)) if m else []
+print(f"GET {sys.argv[1]:<52} HTTP {sys.argv[2]}  rendered tags: {', '.join(tags) or '(none)'}")
+PY
